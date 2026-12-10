@@ -38,11 +38,23 @@ const $=s=>document.querySelector(s);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const one=a=>a[Math.floor(Math.random()*a.length)];
 const today=()=>new Date().toLocaleDateString('en-CA');
-let st={coins:0,pulls:0,found:[],days:{},draft:['','','','',''],cur:null,pend:false,banked:''},mode='idle',pending=null;
-try{const s=JSON.parse(localStorage.getItem('happyGacha.v1'));if(s){st.coins=Math.max(0,+s.coins||0);st.pulls=+s.pulls||0;
-  if(Array.isArray(s.found))st.found=s.found.filter(id=>MSGS.some(m=>m.id===id));if(s.days&&typeof s.days==='object')for(const d in s.days)if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&Array.isArray(s.days[d]))st.days[d]=s.days[d].map(x=>String(x).slice(0,120));
-  if(Array.isArray(s.draft)&&s.draft.length===5)st.draft=s.draft.map(String);if(MSGS.some(m=>m.id===s.cur))st.cur=s.cur;if(typeof s.banked==='string')st.banked=s.banked;
-  if(s.pend){st.coins++;st.pulls=Math.max(0,st.pulls-1)}}}catch(e){}  // page closed mid-roll: give the coin back
+const DATE=/^\d{4}-\d{2}-\d{2}$/;
+// every saved value is checked here, both from localStorage and from a restored backup file
+const cleanState=s=>{const o={coins:0,pulls:0,found:[],days:{},draft:['','','','',''],cur:null,pend:false,banked:'',mood:{},bonus:[],best:0,backup:''};
+  if(!s||typeof s!=='object')return o;
+  o.coins=Math.max(0,Math.floor(+s.coins)||0);o.pulls=Math.max(0,Math.floor(+s.pulls)||0);
+  if(Array.isArray(s.found))o.found=s.found.filter(id=>MSGS.some(m=>m.id===id));
+  if(s.days&&typeof s.days==='object')for(const d in s.days)if(DATE.test(d)&&Array.isArray(s.days[d]))o.days[d]=s.days[d].map(x=>String(x).slice(0,120));
+  if(Array.isArray(s.draft)&&s.draft.length===5)o.draft=s.draft.map(x=>String(x).slice(0,120));
+  if(MSGS.some(m=>m.id===s.cur))o.cur=s.cur;
+  if(DATE.test(s.banked))o.banked=s.banked;if(DATE.test(s.backup))o.backup=s.backup;
+  if(s.mood&&typeof s.mood==='object')for(const d in s.mood){const v=Math.floor(+s.mood[d]);if(DATE.test(d)&&v>=1&&v<=5)o.mood[d]=v}
+  if(Array.isArray(s.bonus))o.bonus=s.bonus.filter(d=>DATE.test(d));
+  o.best=Math.max(0,Math.floor(+s.best)||0);
+  if(s.pend){o.coins++;o.pulls=Math.max(0,o.pulls-1)}  // page closed mid-roll: give the coin back
+  return o};
+let st=cleanState(null),mode='idle',pending=null;
+try{st=cleanState(JSON.parse(localStorage.getItem('happyGacha.v1')))}catch(e){}
 const doneToday=()=>st.banked===today();  // one round of 5 good things (5 coins) per day
 const save=()=>{try{localStorage.setItem('happyGacha.v1',JSON.stringify(st))}catch(e){}};
 
@@ -75,8 +87,11 @@ const toyDef=k=>TOYS.find(t=>t[0]===k);
 const UQ=[0,.2,.3,.45,.7],GC=[0,.02,.03,.06,.15];
 const rtoy=(s=1)=>{const line=Math.random()<UQ[s]?'u':'c',t=one(TOYS.filter(x=>x[2]===line)),c=one(t[3]||TC),gold=Math.random()<GC[s];
   return{kind:t[0],col:gold?GOLD:c[1],name:(gold?'Golden':c[0])+' '+t[1],line,gold,bow:Math.random()<.5}};
+const cleanShelf=s=>{const o={};if(s&&typeof s==='object')for(const k in s){const e=s[k];
+    if(toyDef(k)&&e&&typeof e==='object')o[k]={n:Math.max(1,Math.floor(+e.n)||1),col:/^#[0-9a-f]{6}$/i.test(e.col)?e.col:'#ffc2d4',name:String(e.name||toyDef(k)[1]).slice(0,40),gold:!!e.gold,bow:!!e.bow}}
+  return o};
 let shelf={};
-try{const s=JSON.parse(localStorage.getItem('happyGacha.shelf'));if(s&&typeof s==='object')for(const k in s){const e=s[k];if(toyDef(k)&&e&&typeof e==='object')shelf[k]={n:Math.max(1,Math.floor(+e.n)||1),col:/^#[0-9a-f]{6}$/i.test(e.col)?e.col:'#ffc2d4',name:String(e.name||toyDef(k)[1]).slice(0,40),gold:!!e.gold,bow:!!e.bow}}}catch(e){}
+try{shelf=cleanShelf(JSON.parse(localStorage.getItem('happyGacha.shelf')))}catch(e){}
 const saveShelf=()=>{try{localStorage.setItem('happyGacha.shelf',JSON.stringify(shelf))}catch(e){}};
 const shelfToy=k=>{const e=shelf[k];return e&&{kind:k,col:e.col,name:e.name,gold:e.gold,bow:e.bow,line:toyDef(k)[2]}};
 
@@ -311,7 +326,7 @@ const empty=()=>{out.innerHTML=st.coins?`<div class="box empty"><svg><use href="
 const card=(d,isNew,toy)=>{const r=R[d.r];out.innerHTML=`<article class="card"><div class="ch" style="background-color:${r.col}"><svg class="deco"><use href="#${['','clover','smiley','sun','rainbow'][r.s]}"/></svg><span class="rar">${'★'.repeat(r.s)} ${TYPES[d.r]}${isNew?' · New!':''}</span><h3>${esc(d.t)}</h3></div>
   <div class="cb"><p class="msg">${esc(d.m)}</p><p class="tip">${TIP[d.r]}</p>${toy?`<p class="toyl">Toy inside: <b>${esc(toy.name)}</b> from the ${toy.gold?'✦ golden ':''}${LINE[toy.line].n.toLowerCase()}.${toy.isNew?' New on your shelf!':' Tap it on the stage!'}</p>`:''}<button class="ghost" id="copy">Copy</button></div></article>`;
   $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(`Happy Gacha · ${TYPES[d.r]}: ${d.t}\n${d.m}`);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy',1600)}};
-const renderStats=()=>{$('#sGood').textContent=Object.values(st.days).reduce((a,d)=>a+d.length,0);$('#sPulls').textContent=st.pulls};
+const renderStats=()=>{$('#sStreak').textContent=streak().n;$('#sGood').textContent=Object.values(st.days).reduce((a,d)=>a+d.length,0);$('#sPulls').textContent=st.pulls};
 function act(){
   if(mode==='idle'||mode==='open'){if(!st.coins){nudge();return}
     st.coins--;st.pulls++;st.pend=true;const pk=pick();pending=Object.assign({},pk,{toy:rtoy(R[pk.r].s)});save();renderStats();setMode('rolling');snd.coin();out.innerHTML='';
@@ -340,9 +355,10 @@ const flyCoins=(n,done)=>{const a=bank.getBoundingClientRect(),b=$('#coinIcon').
     const an=c.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`},{transform:`translate(${mx}px,${my}px) scale(1.2) rotate(180deg)`,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.8) rotate(360deg)`}],{duration:RM?1:750,delay:RM?0:i*110,easing:'ease-in-out',fill:'both'});
     an.onfinish=()=>{c.remove();st.coins++;renderPurse();bumpCoin();if(--left===0)done()}}};
 bank.onclick=()=>{if(doneToday())return;const items=ins.map(x=>x.value.trim()).filter(Boolean);if(items.length<5)return;const d=today();st.days[d]=(st.days[d]||[]).concat(items);st.banked=d;
-  st.draft=['','','','',''];ins.forEach(x=>x.value='');syncJ();bank.disabled=true;renderJar(d);renderStats();snd.earn(5);
-  $('#jDone').textContent='☀ Lovely! 5 good things are in the jar. Come back tomorrow for 5 more.';
-  flyCoins(5,()=>{save();if(mode==='idle'||mode==='open')setMode(mode);if(mode==='idle')empty()});
+  const sk=streak().n,bonus=sk>0&&sk%7===0&&!st.bonus.includes(d)?2:0;if(bonus)st.bonus.push(d);
+  st.draft=['','','','',''];ins.forEach(x=>x.value='');syncJ();bank.disabled=true;renderJar(d);renderStats();renderCal();snd.earn(5+bonus);
+  $('#jDone').textContent=bonus?`☀ ${sk}-day streak! +2 bonus coins. Come back tomorrow for more.`:'☀ Lovely! 5 good things are in the jar. Come back tomorrow for 5 more.';
+  flyCoins(5+bonus,()=>{save();if(mode==='idle'||mode==='open')setMode(mode);if(mode==='idle')empty()});
   if(innerWidth>=900)$('#main').scrollIntoView({behavior:'smooth',block:'nearest'})};
 
 /* jar */
@@ -374,9 +390,81 @@ const syncS=()=>{mus.setAttribute('aria-pressed',snd.music);mus.textContent=snd.
 mus.onclick=()=>{snd.toggleMusic();syncS()};sfxB.onclick=()=>{snd.toggleFx();snd.tap();syncS()};syncS();
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>snd.wake(),{once:true}));
 
-syncJ();renderJar();renderShelf();renderStats();
+/* streaks: a day counts once it has good things; one missed day per 7 is forgiven */
+const addDays=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return x.toLocaleDateString('en-CA')};
+const gap=(a,b)=>Math.round(Math.abs(new Date(a+'T12:00')-new Date(b+'T12:00'))/864e5);
+const has=d=>!!(st.days[d]&&st.days[d].length);
+const streak=()=>{let d=today(),n=0,lastSkip=null;const skips=[];if(!has(d))d=addDays(d,-1);
+  for(let i=0;i<5000;i++){if(has(d)){n++;d=addDays(d,-1);continue}
+    if(has(addDays(d,-1))&&(lastSkip===null||gap(d,lastSkip)>=7)){skips.push(d);lastSkip=d;d=addDays(d,-1);continue}break}
+  if(n>st.best){st.best=n;save()}return{n,skips}};
+
+/* moods */
+const MOODS=[['Rough','#a6dcff',-6],['Meh','#d9ccff',-2.5],['Okay','#fff1b0',0],['Good','#bdf0d4',5],['Great','#ffd23f',8]];
+const faceSVG=m=>{const [,c,k]=MOODS[m-1];return`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="${c}" stroke="#3b2f4a" stroke-width="3"/><circle cx="14.5" cy="17" r="2.2" fill="#3b2f4a"/><circle cx="25.5" cy="17" r="2.2" fill="#3b2f4a"/>${m>=4?'<circle cx="10.5" cy="23" r="2.4" fill="#ff9f9f"/><circle cx="29.5" cy="23" r="2.4" fill="#ff9f9f"/>':''}<path d="M14 ${25-k/3} Q20 ${25+k} 26 ${25-k/3}" stroke="#3b2f4a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`};
+const moodEl=$('#moods');
+const renderMoods=()=>{const v=st.mood[today()];moodEl.innerHTML='<span>How\'s today?</span>'+MOODS.map((x,i)=>`<button class="mood" data-m="${i+1}" aria-pressed="${v===i+1}" aria-label="${x[0]}" title="${x[0]}">${faceSVG(i+1)}</button>`).join('')};
+moodEl.onclick=e=>{const b=e.target.closest('.mood');if(!b)return;const d=today(),m=+b.dataset.m;if(st.mood[d]===m)delete st.mood[d];else st.mood[d]=m;save();snd.tick();renderMoods();renderCal()};
+
+/* calendar + streak card */
+let calM=today().slice(0,7);
+const renderCal=()=>{const [y,mo]=calM.split('-').map(Number),first=new Date(y,mo-1,1),nd=new Date(y,mo,0).getDate(),pad=(first.getDay()+6)%7,t=today(),{n,skips}=streak();
+  $('#calM').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  $('#calNext').disabled=calM>=t.slice(0,7);
+  let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="cd pad"></div>'.repeat(pad);
+  const count=[0,0,0,0,0,0];
+  for(let i=1;i<=nd;i++){const d=`${calM}-${String(i).padStart(2,'0')}`,m=st.mood[d],on=has(d),sk=skips.includes(d);if(m)count[m]++;
+    const icon=m?faceSVG(m):on?'<svg><use href="#sun"/></svg>':sk?'<span class="sk" aria-hidden="true">☁</span>':'';
+    const lab=`${d}${on?`, ${st.days[d].length} good things`:''}${m?`, mood ${MOODS[m-1][0]}`:''}${sk?', free skip':''}`;
+    h+=`<div class="cd${on?' on':''}${sk?' skip':''}${d===t?' today':''}${d>t?' fut':''}" title="${lab}" aria-label="${lab}"><b>${i}</b>${icon}</div>`}
+  $('#calGrid').innerHTML=h;
+  $('#stN').textContent=n;$('#stBest').textContent=`Best: ${Math.max(st.best,n)} day${Math.max(st.best,n)===1?'':'s'}`;
+  const p=n%7,got=n>0&&p===0&&st.bonus.includes(t);
+  $('#stDots').innerHTML=Array.from({length:7},(_,i)=>`<i class="${i<(got?7:p)?'on':''}"></i>`).join('');
+  $('#stNext').textContent=got?'Streak bonus collected today! ☀':`${7-p} more day${7-p===1?'':'s'} to a +2 coin bonus`;
+  $('#stMoods').innerHTML=count.slice(1).some(Boolean)?MOODS.map((x,i)=>`<span title="${x[0]}">${faceSVG(i+1)}<b>${count[i+1]}</b></span>`).join(''):'<em>Pick a mood each day to see your month.</em>';
+  $('#streakNote').textContent=n?`${n}-day streak`:'Start a streak today'};
+$('#calPrev').onclick=()=>{calM=addDays(calM+'-01',-1).slice(0,7);renderCal()};
+$('#calNext').onclick=()=>{const [y,m]=calM.split('-').map(Number);calM=new Date(y,m,1).toLocaleDateString('en-CA').slice(0,7);renderCal()};
+
+/* "from your jar": resurfaces a past good thing, anniversaries first */
+const memo=$('#memo');let memoLast='';
+const renderMemo=(again)=>{const t=today(),past=Object.keys(st.days).filter(d=>d<t&&st.days[d].length);if(!past.length){memo.hidden=true;return}memo.hidden=false;
+  const ann=[[365,'One year ago today'],[30,'One month ago today'],[7,'One week ago today']].map(([n,l])=>[addDays(t,-n),l]).filter(([d])=>has(d));
+  let d,label;if(!again&&ann.length)[d,label]=ann[0];else{d=one(past);const g=gap(d,t);label=g===1?'Yesterday':g<14?`${g} days ago`:g<60?`${Math.round(g/7)} weeks ago`:g<730?`${Math.round(g/30)} months ago`:`${Math.round(g/365)} years ago`}
+  let x=one(st.days[d]);for(let i=0;i<6&&x===memoLast&&past.length+st.days[d].length>2;i++){d=one(past);x=one(st.days[d])}memoLast=x;
+  $('#memoWhen').textContent=label;$('#memoT').textContent=x};
+$('#memoNext').onclick=()=>{snd.tap();renderMemo(true)};
+
+/* backup & restore: everything lives in this browser, so let people keep a copy */
+const bkStatus=$('#bkStatus');
+const renderBackup=()=>{const total=Object.values(st.days).reduce((a,d)=>a+d.length,0),g=st.backup?gap(st.backup,today()):null;
+  bkStatus.textContent=st.backup?`Last backup: ${g===0?'today':g===1?'yesterday':g+' days ago'}.`:'No backup yet.';
+  bkStatus.classList.toggle('warn',total>=15&&(g===null||g>=14));if(bkStatus.classList.contains('warn'))bkStatus.textContent+=' Time to save one ☀'};
+$('#bkSave').onclick=()=>{st.backup=today();save();const data={app:'happy-gacha',v:1,saved:new Date().toISOString(),state:st,shelf};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download=`happy-gacha-backup-${today()}.json`;
+  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);renderBackup()};
+const bkFile=$('#bkFile'),bkAsk=$('#bkAsk');let restoreData=null;
+$('#bkLoad').onclick=()=>bkFile.click();
+bkFile.onchange=async()=>{const f=bkFile.files[0];bkFile.value='';if(!f)return;restoreData=null;
+  try{if(f.size>5e6)throw 0;const j=JSON.parse(await f.text());if(!j||j.app!=='happy-gacha'||!j.state)throw 0;
+    const s=cleanState(j.state),sh=cleanShelf(j.shelf),days=Object.keys(s.days),total=days.reduce((a,d)=>a+s.days[d].length,0);restoreData={s,sh};
+    bkAsk.innerHTML=`<p>This backup from <b>${esc(String(j.saved||'').slice(0,10)||'an unknown date')}</b> has <b>${total}</b> good things over ${days.length} day${days.length===1?'':'s'}, <b>${Object.keys(sh).length}</b> toys and ${s.coins} coin${s.coins===1?'':'s'}. Replace what's in this browser with it?</p><div class="acts"><button class="btn sm" id="bkYes">Replace</button><button class="ghost" id="bkNo">Cancel</button></div>`}
+  catch(e){bkAsk.innerHTML='<p>That file isn\'t a Happy Gacha backup.</p>'}
+  bkAsk.hidden=false};
+bkAsk.onclick=e=>{if(e.target.id==='bkNo'){bkAsk.hidden=true;restoreData=null}
+  if(e.target.id==='bkYes'&&restoreData){try{localStorage.setItem('happyGacha.v1',JSON.stringify(restoreData.s));localStorage.setItem('happyGacha.shelf',JSON.stringify(restoreData.sh))}catch(_){}location.reload()}};
+
+/* install as an app + offline */
+let installEvt=null;const instB=$('#install');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;instB.hidden=false});
+instB.onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice;installEvt=null;instB.hidden=true};
+addEventListener('appinstalled',()=>{instB.hidden=true});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+syncJ();renderJar();renderShelf();renderStats();renderMoods();renderCal();renderMemo();renderBackup();
 // a new day unlocks the journal again, even if the tab stayed open overnight
-addEventListener('visibilitychange',()=>{if(document.hidden)return;syncJ();renderJar();if(mode==='idle'||mode==='open')setMode(mode)});
+addEventListener('visibilitychange',()=>{if(document.hidden)return;syncJ();renderJar();renderMoods();renderCal();renderMemo();renderBackup();renderStats();if(mode==='idle'||mode==='open')setMode(mode)});
 const cur=MSGS.find(m=>m.id===st.cur);
 if(cur){card(cur,false);setMode('open')}else{setMode('idle');empty()}
 }

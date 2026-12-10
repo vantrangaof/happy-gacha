@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffd23f">
+<meta name="description" content="Write 5 good things a day, earn coins, open capsules for happy messages and toys.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Happy Gacha">
 <title>Happy Gacha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +142,60 @@ main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;a
 .toy.no .tn{background:rgba(255,255,255,.6);border-style:dashed;color:var(--soft)}
 .toy.pop img{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:translateY(-30px) scale(.4)}}
+.inst{background:var(--teal);color:#fff}
+.moods{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 12px}
+.moods span{font-weight:900;color:var(--soft);font-size:14px;margin-right:4px}
+.mood{width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:transform .12s;filter:saturate(.55);opacity:.8}
+.mood svg{width:100%;height:100%;display:block}
+.mood:hover{transform:translateY(-2px);opacity:1}
+.mood[aria-pressed=true]{transform:translateY(-3px) scale(1.15);filter:none;opacity:1;outline:3px solid var(--tang);outline-offset:1px}
+.mood:focus-visible{outline:3px dashed var(--tang);outline-offset:2px}
+.memo{background:#e6faf5}
+.memo .step i{background:var(--teal)}
+.memo-t{font:800 22px/1.35 "Baloo 2",sans-serif;margin:0 0 12px}
+.calwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:start}
+.calnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.calnav h3{font-size:26px}
+.calnav .ghost{padding:6px 16px;font-size:22px}
+.calnav .ghost[disabled]{opacity:.35;cursor:default}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{text-align:center;font:900 12px Nunito,sans-serif;color:var(--soft)}
+.cd{position:relative;aspect-ratio:1;max-height:86px;border:2px solid var(--ink);border-radius:12px;background:#fff;display:grid;place-items:center}
+.cd b{position:absolute;top:2px;left:6px;font:900 11px Nunito,sans-serif;color:var(--soft)}
+.cd svg{width:60%;height:60%}
+.cd.pad{visibility:hidden}
+.cd.on{background:#fff4c4}
+.cd.skip{background:#eaf6ff;border-style:dashed}
+.cd .sk{font-size:22px;color:#7aa6c8}
+.cd.fut{opacity:.35;border-style:dashed}
+.cd.today{box-shadow:0 0 0 3px var(--teal)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-weight:800;font-size:13px;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend svg{width:20px;height:20px}
+.legend .lf{font-style:normal;color:#7aa6c8;font-size:17px}
+.stbig{display:flex;align-items:center;gap:14px}
+.stbig svg{width:78px;height:78px;flex:none}
+.stbig b{display:block;font:800 60px/.9 "Baloo 2",sans-serif;color:var(--tang);-webkit-text-stroke:2px var(--ink)}
+.stbig span{font-weight:900;color:var(--soft)}
+.stbest{margin:8px 0 12px;font-weight:900}
+.dots{display:flex;gap:6px}
+.dots i{flex:1;height:16px;border:2.5px solid var(--ink);border-radius:8px;background:#fff}
+.dots i.on{background:var(--sun)}
+.stnext{margin:8px 0 4px;font-weight:900;color:var(--teald)}
+.sttip{margin:0 0 14px;color:var(--soft);font-size:14px}
+.streak h3{font-size:18px;margin-bottom:6px}
+.mstats{display:flex;flex-wrap:wrap;gap:10px}
+.mstats span{display:flex;align-items:center;gap:3px;font-weight:900}
+.mstats svg{width:30px;height:30px}
+.mstats em{color:var(--soft);font-size:14px}
+.keep p{margin:0 0 12px;font-weight:700}
+.keep .acts{display:flex;flex-wrap:wrap;gap:10px}
+.keep .btn.sm{width:auto;margin:0;font-size:17px;min-height:46px;padding:8px 18px}
+#bkStatus{font-weight:900}
+#bkStatus.warn{color:var(--tangd)}
+.restore{margin-top:14px;background:#fff;border:2.5px dashed var(--ink);border-radius:14px;padding:12px 16px}
+.restore p{margin:0 0 10px}
+@media(max-width:900px){.calwrap{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:14px;text-align:center;padding:36px 16px 30px;font-weight:800}
 footer span{background:var(--cream);border:2.5px solid var(--ink);border-radius:12px;padding:6px 16px;display:inline-block}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0;min-height:min(72vh,540px)}}
@@ -156,8 +217,8 @@ footer span{background:var(--cream);border:2.5px solid var(--ink);border-radius:
 <header>
   <div class="title"><svg><use href="#sun"/></svg><div><h1>Happy <span class="g">Gacha</span></h1><span class="sub">ハッピーガチャ · one coin for every good thing</span></div></div>
   <div class="hdr-r">
-    <div class="stats"><div class="stat"><b id="sGood">0</b>good things</div><div class="stat"><b id="sPulls">0</b>capsules</div><div class="stat"><b id="sToys">0/18</b>toys</div></div>
-    <button class="tog" id="mus" aria-pressed="false">♪ Music off</button><button class="tog" id="sfx" aria-pressed="true">Sound fx on</button>
+    <div class="stats"><div class="stat"><b id="sStreak">0</b>day streak</div><div class="stat"><b id="sGood">0</b>good things</div><div class="stat"><b id="sPulls">0</b>capsules</div><div class="stat"><b id="sToys">0/18</b>toys</div></div>
+    <button class="tog inst" id="install" hidden>⤓ Install app</button><button class="tog" id="mus" aria-pressed="false">♪ Music off</button><button class="tog" id="sfx" aria-pressed="true">Sound fx on</button>
   </div>
 </header>
 
@@ -180,14 +241,40 @@ footer span{background:var(--cream);border:2.5px solid var(--ink);border-radius:
       <div class="odds" id="odds"></div>
     </div>
     <div id="out" aria-live="polite"></div>
+    <div class="box memo" id="memo" hidden>
+      <div class="step"><i>↺</i><h2>From your jar</h2><small id="memoWhen"></small></div>
+      <p class="memo-t" id="memoT"></p>
+      <button class="ghost" id="memoNext">Another one ↻</button>
+    </div>
     <div class="box" id="journal">
       <div class="step"><i>✎</i><h2>Today's good things</h2><small id="jCount">0/5</small></div>
+      <div class="moods" id="moods"></div>
       <ol class="gt" id="gt"></ol>
       <button class="btn" id="bank" disabled>Write all 5 to get coins</button>
       <p class="done" id="jDone" hidden></p>
     </div>
   </aside>
 </main>
+
+<section class="sec" aria-labelledby="calH">
+  <div class="sech"><h2 id="calH">Happy calendar</h2><p id="streakNote">Start a streak today</p></div>
+  <div class="calwrap">
+    <div class="box cal">
+      <div class="calnav"><button class="ghost" id="calPrev" aria-label="Previous month">‹</button><h3 id="calM"></h3><button class="ghost" id="calNext" aria-label="Next month">›</button></div>
+      <div class="calgrid" id="calGrid"></div>
+      <div class="legend"><span><svg><use href="#sun"/></svg>good things written</span><span><i class="lf">☁</i>free skip</span><span>faces = your mood</span></div>
+    </div>
+    <div class="box streak">
+      <div class="stbig"><svg><use href="#sun"/></svg><div><b id="stN">0</b><span>day streak</span></div></div>
+      <p class="stbest" id="stBest">Best: 0 days</p>
+      <div class="dots" id="stDots" aria-hidden="true"></div>
+      <p class="stnext" id="stNext"></p>
+      <p class="sttip">Miss a day? One free skip per week keeps your streak alive.</p>
+      <h3>This month's moods</h3>
+      <div class="mstats" id="stMoods"></div>
+    </div>
+  </div>
+</section>
 
 <section class="sec" aria-labelledby="jarH">
   <div class="sech"><h2 id="jarH">Good things jar</h2><p id="jarNote">0 good things</p></div>
@@ -198,6 +285,16 @@ footer span{background:var(--cream);border:2.5px solid var(--ink);border-radius:
   <div class="sech"><h2 id="shelfH">Toy shelf</h2><p id="shelfNote">0/18 toys</p></div>
   <p class="sinfo" id="toyInfo" aria-live="polite">Every capsule has a toy inside. Rarer capsules hide more unique toys, and golden toys are very rare. Tap a toy to bring it to the stage.</p>
   <div id="shelf"></div>
+</section>
+
+<section class="sec" aria-labelledby="keepH">
+  <div class="sech"><h2 id="keepH">Keep it safe</h2></div>
+  <div class="box keep">
+    <p>Your jar, toys and streak live only in this browser. Save a backup file now and then, and restore it on a new phone or computer. <span id="bkStatus"></span></p>
+    <div class="acts"><button class="btn sm teal" id="bkSave">⤓ Save backup</button><button class="ghost" id="bkLoad">Restore from file</button></div>
+    <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    <div class="restore" id="bkAsk" hidden aria-live="polite"></div>
+  </div>
 </section>
 </div>
 <footer><span>Notice the good stuff. It adds up ☀</span></footer>

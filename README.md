@@ -16,15 +16,19 @@ A sunny 3D capsule machine for noticing the good stuff.
 
 - Messages come in four rarities: Little cheer 55%, Happy idea 30%, Sunbeam 12%, Golden day 3%.
 - 18 toys in a cute line and a unique line. Rarer capsules hide more unique toys, and any toy can come out golden.
+- **Streaks and moods**: the happy calendar marks every day you write your good things, and you can pick a mood face for each day. Every 7-day streak earns 2 bonus coins, and one missed day a week is forgiven.
+- **From your jar** brings back a past good thing each visit, a week, a month or a year ago to the day when there is one.
 - The **good things jar** keeps every day's list. The **toy shelf** keeps every toy you find; tap one to bring it back to the stage.
 - If the page closes mid-roll, the coin is refunded.
+- **Install it** like an app ("Install app" button, or Add to Home Screen) and it works offline.
+- **Keep it safe**: save a backup file and restore it on another browser or device.
 - Music and sound effects are made in code.
 
 <p><img src="docs/jar.jpg" alt="The good things jar with today's list" width="49%"> <img src="docs/shelf.jpg" alt="The toy shelf with found toys and silhouettes of missing ones" width="49%"></p>
 
 ## Privacy
 
-Everything stays in your browser (`localStorage`). There is no server, account, analytics or tracking, and your good things are never sent anywhere. Clearing site data resets the game.
+Everything stays in your browser (`localStorage`). There is no server, account, analytics or tracking, and your good things are never sent anywhere. Clearing site data resets the game, so save a backup now and then.
 
 The only outside requests are three.js from cdnjs (pinned with a Subresource Integrity hash) and Google Fonts.
 
@@ -45,5 +49,6 @@ No build step. Connect the repo, leave the build command empty and set the outpu
 
 - `index.html`: markup and styles
 - `app.js`: game logic, 3D scene (three.js r128), sounds
+- `sw.js`, `manifest.webmanifest`, `icon.svg`, `icons/`: installable app and offline support
 - `_headers`: security headers for Cloudflare Pages
 - `docs/`: screenshots
