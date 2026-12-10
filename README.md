@@ -2,6 +2,8 @@
 
 A sunny 3D capsule machine for noticing the good stuff.
 
+**Play it: https://happy-gacha.pages.dev**
+
 ![Opening a capsule: a happy message and a new toy hop out](docs/capsule.jpg)
 
 ## How it works
