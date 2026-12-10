@@ -386,21 +386,23 @@ const renderJar=()=>{const days=[...new Set([...Object.keys(st.days),...photos.m
 /* toy shelf */
 const shelfEl=$('#shelf'),toyInfo=$('#toyInfo');
 const renderShelf=fresh=>{const es=Object.values(shelf),have=es.length,cols=es.reduce((a,e)=>a+e.cols.length,0),golds=es.filter(e=>e.cols.includes(GOLD)).length;
-  $('#sToys').textContent=`${have}/${TOYS.length}`;$('#shelfNote').textContent=`${have}/${TOYS.length} toys · ${cols}/${ALLCOLS} colours${golds?` · ${golds} golden ✦`:''}`;
-  shelfEl.innerHTML=['c','u'].map(L=>{const list=TOYS.filter(t=>t[2]===L);
-    return`<div class="sline ${L}"><h3><i style="background:${LINE[L].col}"></i>${LINE[L].n} <small>${list.filter(t=>shelf[t[0]]).length}/${list.length}</small></h3><div class="srow">${list.map(t=>{
-      const e=shelf[t[0]],k=shelfToy(t[0]),look=k||{kind:t[0],col:pal(t)[0][1]},u=fx.thumb(look),pic=u?`<img src="${u}" alt="">`:`<i class="dot" style="--c:${look.col}"></i>`;
-      const dots=`<span class="cdots" aria-hidden="true">${[...pal(t).map(c=>c[1]),GOLD].map(c=>`<i class="${e&&e.cols.includes(c)?'on':''}${c===GOLD?' g':''}" style="--c:${c}"></i>`).join('')}</span>`;
-      return e?`<button class="toy${k.gold?' gold':''}${fresh===t[0]?' pop':''}" data-k="${t[0]}" aria-label="${esc(k.name)}, level ${k.lvl}, ${e.n} copies, ${e.cols.length} colours">${dots}<b class="lv">${'★'.repeat(k.lvl)}</b><b class="cnt">×${e.n}</b>${pic}<span class="tn">${esc(k.name)}</span></button>`
-        :`<div class="toy no">${dots}${pic}<span class="tn">???</span></div>`}).join('')}</div></div>`}).join('')};
+  $('#sToys').textContent=`${have}/${TOYS.length}`;$('#shelfNote').textContent=`${cols}/${ALLCOLS} collected · ${have}/${TOYS.length} toys${golds?` · ${golds} golden ✦`:''}`;
+  // every colourway gets its own slot, so the whole collection is visible at a glance
+  shelfEl.innerHTML=['c','u'].map(L=>{const list=TOYS.filter(t=>t[2]===L),got=list.reduce((a,t)=>a+(shelf[t[0]]?shelf[t[0]].cols.length:0),0),all=list.reduce((a,t)=>a+pal(t).length+1,0);
+    return`<div class="sline ${L}"><h3><i style="background:${LINE[L].col}"></i>${LINE[L].n} <small>${got}/${all}</small></h3><div class="sets">${list.map(t=>{
+      const e=shelf[t[0]],k=shelfToy(t[0]),base=fx.thumb({kind:t[0],col:pal(t)[0][1]}),n=pal(t).length+1;
+      const slots=[...pal(t).map(c=>c[1]),GOLD].map(c=>{const g=c===GOLD;
+        if(!e||!e.cols.includes(c))return`<span class="slot no${g?' g':''}" aria-hidden="true">${base?`<img src="${base}" alt="">`:''}<i>${g?'✦':'?'}</i></span>`;
+        const u=fx.thumb({...k,col:c,gold:g}),nm=toyName(t[0],c),cur=e.col===c;
+        return`<button class="slot${g?' g':''}${cur?' cur':''}${cur&&fresh===t[0]?' pop':''}" data-k="${t[0]}" data-c="${c}" aria-label="${esc(nm)}${cur?', on display':''}" title="${esc(nm)}">${u?`<img src="${u}" alt="">`:`<i class="dot" style="--c:${c}"></i>`}</button>`}).join('');
+      return`<article class="set${e?'':' locked'}"><header><b>${e?esc(toyDef(t[0])[1]):'???'}</b>${e?`<span class="lv" aria-label="level ${k.lvl}">${'★'.repeat(k.lvl)}</span><span class="cnt">×${e.n}</span>`:''}<small>${e?e.cols.length:0}/${n}</small></header><div class="slots" style="--n:${n}">${slots}</div></article>`}).join('')}</div></div>`}).join('')};
 const addToy=t=>{const e=shelf[t.kind],before=e?lvlOf(e.n):0,n=(e?e.n:0)+1,newCol=!e||!e.cols.includes(t.col);
   shelf[t.kind]={n,cols:e?(newCol?[...e.cols,t.col]:e.cols):[t.col],col:t.col,bow:e?e.bow:t.bow};saveShelf();renderShelf(t.kind);
   return{isNew:!e,newCol,lvl:lvlOf(n),lvlUp:lvlOf(n)>before&&!!e,need:toNext(n)}};
-// tap a toy: send it to the stage, cycling through the colours you've found
-shelfEl.onclick=e=>{const b=e.target.closest('button.toy');if(!b)return;const k=b.dataset.k,s=shelf[k],d=toyDef(k);
-  if(s.cols.length>1&&b.dataset.seen)s.col=s.cols[(s.cols.indexOf(s.col)+1)%s.cols.length];saveShelf();
-  const t=shelfToy(k),r=toNext(s.n);renderShelf();const nb=shelfEl.querySelector(`[data-k="${k}"]`);if(nb){nb.dataset.seen=1;nb.focus({preventScroll:true})}
-  toyInfo.innerHTML=`<b>${esc(t.name)}</b> · ${LINE[d[2]].n} · ${'★'.repeat(t.lvl)} (${s.n} cop${s.n===1?'y':'ies'}${r?`, ${r} more to ${'★'.repeat(t.lvl+1)}`:', max level'}) · ${s.cols.length}/${pal(d).length+1} colours · ${esc(d[4])} <i>${s.cols.length>1?'Tap again for the next colour.':'Now on the stage!'}</i>`;
+// tap a colour you've found: put that one on display and on the stage
+shelfEl.onclick=e=>{const b=e.target.closest('button.slot');if(!b)return;const k=b.dataset.k,s=shelf[k],d=toyDef(k);if(!s.cols.includes(b.dataset.c))return;
+  s.col=b.dataset.c;saveShelf();const t=shelfToy(k),r=toNext(s.n);renderShelf();const nb=shelfEl.querySelector(`button.slot[data-k="${k}"][data-c="${s.col}"]`);if(nb)nb.focus({preventScroll:true});
+  toyInfo.innerHTML=`<b>${esc(t.name)}</b> · ${LINE[d[2]].n} · ${'★'.repeat(t.lvl)} (${s.n} cop${s.n===1?'y':'ies'}${r?`, ${r} more to ${'★'.repeat(t.lvl+1)}`:', max level'}) · ${s.cols.length}/${pal(d).length+1} colours · ${esc(d[4])} <i>Now on the stage!</i>`;
   if(mode!=='rolling'&&mode!=='opening')fx.toy(t)};
 
 /* sound toggles */
