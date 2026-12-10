@@ -15,10 +15,11 @@ A sunny 3D capsule machine for noticing the good stuff.
 ![Today's good things: five boxes, five coins](docs/journal.jpg)
 
 - Messages come in four rarities: Little cheer 55%, Happy idea 30%, Sunbeam 12%, Golden day 3%.
-- 18 toys in a cute line and a unique line. Rarer capsules hide more unique toys, and any toy can come out golden.
+- 18 toys in a cute line and a unique line, each in 4 to 6 colours plus a very rare golden one: 96 to collect. Repeats level a toy up from ★1 to ★5 (★3 earns a party hat, ★5 a crown).
 - **Streaks and moods**: the happy calendar marks every day you write your good things, and you can pick a mood face for each day. Every 7-day streak earns 2 bonus coins, and one missed day a week is forgiven.
-- **From your jar** brings back a past good thing each visit, a week, a month or a year ago to the day when there is one.
-- The **good things jar** keeps every day's list. The **toy shelf** keeps every toy you find; tap one to bring it back to the stage.
+- **Photos**: add up to 3 photos a day. They are resized on your device and saved only in your browser.
+- **Memory gacha**: a free capsule that brings back a past photo or good thing. Photos come up more often, and anniversaries (a week, a month, a year ago today) come first.
+- The **good things jar** keeps every day's list. The **toy shelf** shows every toy, colour and level you've found; tap one to bring it to the stage and tap again to switch colours.
 - If the page closes mid-roll, the coin is refunded.
 - **Install it** like an app ("Install app" button, or Add to Home Screen) and it works offline.
 - **Keep it safe**: save a backup file and restore it on another browser or device.
@@ -28,7 +29,7 @@ A sunny 3D capsule machine for noticing the good stuff.
 
 ## Privacy
 
-Everything stays in your browser (`localStorage`). There is no server, account, analytics or tracking, and your good things are never sent anywhere. Clearing site data resets the game, so save a backup now and then.
+Everything stays in your browser (`localStorage`, and IndexedDB for photos). There is no server, account, analytics or tracking, and your good things are never sent anywhere. Clearing site data resets the game, so save a backup now and then.
 
 The only outside requests are three.js from cdnjs (pinned with a Subresource Integrity hash) and Google Fonts.
 

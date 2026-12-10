@@ -64,36 +64,43 @@ const TOYS=[
 ['bunny','Bunny','c',null,'Hops around whenever something good happens.'],
 ['bear','Bear','c',null,'Gives the kind of hug that fixes a bad day.'],
 ['cat','Cat','c',null,'Naps in sunbeams. Highly recommends it.'],
-['chick','Chick','c',[['Lemon','#ffe27a']],'Small, round and very loud about good news.'],
-['frog','Frog','c',[['Matcha','#b6e6a0']],'Ribbit is frog for "you\'ve got this".'],
-['ghost','Ghost','c',[['Shy','#ffffff']],'Boo! (That means hello.)'],
-['penguin','Penguin','c',[['Midnight','#8696bd']],'Saved you the best pebble on the beach.'],
-['piglet','Piglet','c',[['Bubblegum','#ffb8cc']],'Professional snack companion.'],
-['panda','Panda','c',[['Bamboo','#fffaf3']],'Naps fourteen hours a day. Goals.'],
-['robot','Robot','u',[['Chrome','#cfdbe8'],['Copper','#f3bd94'],['Mint','#bfeedd']],'Runs entirely on good vibes. Please refill daily.'],
-['alien','Alien','u',[['Martian','#b6f09c'],['Nebula','#cbb8ff']],'Visited Earth for one day. Stayed for the snacks.'],
-['dino','Dino','u',[['Rex','#9fdcb0'],['Berry','#ffadc8'],['Glacier','#a9d8ff']],'Tiny arms, enormous enthusiasm.'],
-['octopus','Octopus','u',[['Ink','#c9a8ff'],['Coral','#ffa3a3']],'Eight arms, eight high fives, one very dapper hat.'],
-['mushroom','Mushroom','u',[['Toadstool','#ff7d7d'],['Blueberry','#8fb6ff']],'A real fun-gi. Sorry.'],
-['cactus','Cactus','u',[['Prickly','#8fd49a']],'Looks spiky. Is actually a softie.'],
-['ufo','UFO','u',[['Cosmo','#d6d2ff'],['Lime','#d8f5a2']],'Here to abduct your worries.'],
-['snail','Snail','u',[['Garden','#ffc58f'],['Lilac','#d9c2ff']],'Slow and steady, and proud of it.'],
-['toast','Toast','u',[['Butter','#f2c98a']],'Here\'s a toast: to today.']
+['chick','Chick','c',[['Lemon','#ffe27a'],['Peach','#ffd0b0'],['Mint','#c4f0dc'],['Cocoa','#dcbfa0']],'Small, round and very loud about good news.'],
+['frog','Frog','c',[['Matcha','#b6e6a0'],['Lagoon','#a6dcff'],['Berry','#ffb8cc'],['Lilac','#d9c2ff']],'Ribbit is frog for "you\'ve got this".'],
+['ghost','Ghost','c',[['Shy','#ffffff'],['Blush','#ffd6e2'],['Ice','#d6f0ff'],['Lemon','#fff3b0']],'Boo! (That means hello.)'],
+['penguin','Penguin','c',[['Midnight','#8696bd'],['Rose','#d8a0b8'],['Teal','#7fbfb5'],['Plum','#a58cc4']],'Saved you the best pebble on the beach.'],
+['piglet','Piglet','c',[['Bubblegum','#ffb8cc'],['Peach','#ffd0b0'],['Lilac','#e0cfff'],['Mint','#c9f2dd']],'Professional snack companion.'],
+['panda','Panda','c',[['Bamboo','#fffaf3'],['Sakura','#ffe1ea'],['Matcha','#e0f5e4'],['Sky','#e1efff']],'Naps fourteen hours a day. Goals.'],
+['robot','Robot','u',[['Chrome','#cfdbe8'],['Copper','#f3bd94'],['Mint','#bfeedd'],['Bubblegum','#ffc6da']],'Runs entirely on good vibes. Please refill daily.'],
+['alien','Alien','u',[['Martian','#b6f09c'],['Nebula','#cbb8ff'],['Sunny','#ffe58a'],['Sky','#a9dcff']],'Visited Earth for one day. Stayed for the snacks.'],
+['dino','Dino','u',[['Rex','#9fdcb0'],['Berry','#ffadc8'],['Glacier','#a9d8ff'],['Lemon','#ffe58a']],'Tiny arms, enormous enthusiasm.'],
+['octopus','Octopus','u',[['Ink','#c9a8ff'],['Coral','#ffa3a3'],['Mint','#a8ecd4'],['Sky','#a9d0ff']],'Eight arms, eight high fives, one very dapper hat.'],
+['mushroom','Mushroom','u',[['Toadstool','#ff7d7d'],['Blueberry','#8fb6ff'],['Sunny','#ffd84a'],['Grape','#c9a0ff']],'A real fun-gi. Sorry.'],
+['cactus','Cactus','u',[['Prickly','#8fd49a'],['Agave','#9fd0c8'],['Lime','#c6e88a'],['Frost','#bfe3dc']],'Looks spiky. Is actually a softie.'],
+['ufo','UFO','u',[['Cosmo','#d6d2ff'],['Lime','#d8f5a2'],['Peach','#ffd0b0'],['Bubblegum','#ffc6da']],'Here to abduct your worries.'],
+['snail','Snail','u',[['Garden','#ffc58f'],['Lilac','#d9c2ff'],['Mint','#bfeedd'],['Sky','#bfe0ff']],'Slow and steady, and proud of it.'],
+['toast','Toast','u',[['Butter','#f2c98a'],['Toasty','#e0a565'],['Brioche','#f7dc9e'],['Rye','#c99566']],'Here\'s a toast: to today.']
 ];
 const TC=[['Strawberry','#ffc2d4'],['Sky','#bfe4ff'],['Lavender','#ddd0ff'],['Mint','#c4f0dc'],['Mochi','#fff3e6'],['Peach','#ffd0b0']];
 const LINE={c:{n:'Cute line',col:'#ffc2d4'},u:{n:'Unique line',col:'#cdb6ff'}};
 const GOLD='#ffcf4a';
 const toyDef=k=>TOYS.find(t=>t[0]===k);
+const pal=t=>t[3]||TC;                                   // the colourways of a toy
+const ALLCOLS=TOYS.reduce((a,t)=>a+pal(t).length+1,0);   // +1: every toy also has a golden version
+const colName=(k,c)=>c===GOLD?'Golden':(pal(toyDef(k)).find(x=>x[1]===c)||['?'])[0];
+const toyName=(k,c)=>colName(k,c)+' '+toyDef(k)[1];
+// duplicates level a toy up: copies needed for ★1..★5. ★3 earns a party hat, ★5 a crown
+const LV=[0,1,3,6,10,15],lvlOf=n=>LV.filter(x=>x&&n>=x).length,toNext=n=>{const x=LV.find(v=>v>n);return x?x-n:0};
 const UQ=[0,.2,.3,.45,.7],GC=[0,.02,.03,.06,.15];
-const rtoy=(s=1)=>{const line=Math.random()<UQ[s]?'u':'c',t=one(TOYS.filter(x=>x[2]===line)),c=one(t[3]||TC),gold=Math.random()<GC[s];
+const rtoy=(s=1)=>{const line=Math.random()<UQ[s]?'u':'c',t=one(TOYS.filter(x=>x[2]===line)),c=one(pal(t)),gold=Math.random()<GC[s];
   return{kind:t[0],col:gold?GOLD:c[1],name:(gold?'Golden':c[0])+' '+t[1],line,gold,bow:Math.random()<.5}};
-const cleanShelf=s=>{const o={};if(s&&typeof s==='object')for(const k in s){const e=s[k];
-    if(toyDef(k)&&e&&typeof e==='object')o[k]={n:Math.max(1,Math.floor(+e.n)||1),col:/^#[0-9a-f]{6}$/i.test(e.col)?e.col:'#ffc2d4',name:String(e.name||toyDef(k)[1]).slice(0,40),gold:!!e.gold,bow:!!e.bow}}
+const cleanShelf=s=>{const o={};if(s&&typeof s==='object')for(const k in s){const e=s[k],t=toyDef(k);if(!t||!e||typeof e!=='object')continue;
+    const ok=c=>c===GOLD||pal(t).some(x=>x[1]===c);let cols=(Array.isArray(e.cols)?e.cols:[e.col]).filter(ok);if(e.gold&&!cols.includes(GOLD))cols.push(GOLD);cols=[...new Set(cols)];
+    if(!cols.length)cols=[pal(t)[0][1]];o[k]={n:Math.max(1,Math.floor(+e.n)||1),cols,col:cols.includes(e.col)?e.col:cols[0],bow:!!e.bow}}
   return o};
 let shelf={};
 try{shelf=cleanShelf(JSON.parse(localStorage.getItem('happyGacha.shelf')))}catch(e){}
 const saveShelf=()=>{try{localStorage.setItem('happyGacha.shelf',JSON.stringify(shelf))}catch(e){}};
-const shelfToy=k=>{const e=shelf[k];return e&&{kind:k,col:e.col,name:e.name,gold:e.gold,bow:e.bow,line:toyDef(k)[2]}};
+const shelfToy=k=>{const e=shelf[k];return e&&{kind:k,col:e.col,name:toyName(k,e.col),gold:e.col===GOLD,bow:e.bow,line:toyDef(k)[2],lvl:lvlOf(e.n)}};
 
 /* ---------- sound: bouncy music-box loop + effects, all synthesized ---------- */
 const snd=(()=>{let ctx=null,master,mg,fg,timer=null,step=0,next=0,musicOn=false,fxOn=true;
@@ -136,14 +143,14 @@ const fx=(()=>{
   if(!window.THREE){stage.insertAdjacentHTML('beforeend','<div class="nogl">3D could not load (offline?). The machine still works with the button.</div>');return none}
   let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){stage.insertAdjacentHTML('beforeend','<div class="nogl">Your browser has WebGL turned off. The machine still works with the button.</div>');return none}
   const T=THREE,INK='#3b2f4a',PI=Math.PI;
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=T.sRGBEncoding;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   stage.prepend(renderer.domElement);
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.1,100);
-  scene.add(new T.HemisphereLight(0xffffff,0xd8efc8,.34));
-  const sun=new T.DirectionalLight(0xfff2dc,.52);sun.position.set(3,7,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
+  scene.add(new T.HemisphereLight(0xffffff,0xe6efd6,.56));
+  const sun=new T.DirectionalLight(0xfff6ea,.5);sun.position.set(3,7,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.radius=6;
   Object.assign(sun.shadow.camera,{left:-4,right:4,top:6,bottom:-2});scene.add(sun);
-  const ground=new T.Mesh(new T.CircleGeometry(6,48),new T.ShadowMaterial({color:0x3d7a4a,opacity:.28}));ground.rotation.x=-PI/2;ground.receiveShadow=true;scene.add(ground);
+  const ground=new T.Mesh(new T.CircleGeometry(6,48),new T.ShadowMaterial({color:0x2e5a36,opacity:.22}));ground.rotation.x=-PI/2;ground.receiveShadow=true;scene.add(ground);
   const ramp=new T.DataTexture(new Uint8Array([118,180,232]),3,1,T.LuminanceFormat);ramp.minFilter=ramp.magFilter=T.NearestFilter;ramp.needsUpdate=true;
   const std=(c,tr=false)=>new T.MeshToonMaterial({color:c,gradientMap:ramp,transparent:tr});
   const OL=new T.MeshBasicMaterial({color:INK,side:T.BackSide});
@@ -210,14 +217,15 @@ const fx=(()=>{
   // toy figures
   const toys=[],unit=new T.SphereGeometry(1,24,16),cone=new T.ConeGeometry(1,1,16),cyl=new T.CylinderGeometry(1,1,1,20),box=new T.BoxGeometry(1,1,1),tor=new T.TorusGeometry(1,.08,8,32),oct=new T.OctahedronGeometry(1);
   const build=k=>{const g=new T.Group(),inner=new T.Group(),c=k.col;g.add(inner);g.userData={toy:true,ph:Math.random()*6,jump:-9e9};
-    const b=(col,x,y,z,sx,sy,sz,ol=true,geo=unit)=>{const m=new T.Mesh(geo,std(col,true));if(k.gold&&col===c)m.material.emissive.set('#5a3800');m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;if(ol)outline(m,0,.12);inner.add(m);return m};
+    const b=(col,x,y,z,sx,sy,sz,ol=true,geo=unit)=>{const m=new T.Mesh(geo,std(col,true));if(k.gold&&col===c)m.material.emissive.set('#2e1d00');m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;if(ol)outline(m,0,.12);inner.add(m);return m};
     const both=f=>{f(1);f(-1)};
-    const eyes=(x,y,z,col=INK)=>both(s=>b(col,s*x,y,z,.035,.045,.03,false));
-    const cheeks=(x,y,z)=>both(s=>b('#ff9fbf',s*x,y,z,.05,.03,.02,false));
+    const eyes=(x,y,z,col=INK)=>both(s=>{b(col,s*x,y,z,.044,.056,.03,false);if(col===INK){b('#ffffff',s*x+.014,y+.02,z+.026,.014,.016,.008,false);b('#ffffff',s*x-.012,y-.018,z+.026,.007,.008,.005,false)}});
+    const cheeks=(x,y,z)=>both(s=>b('#ff8fb3',s*x,y,z,.058,.036,.02,false));
     const smile=(y,z)=>b(INK,0,y,z,.035,.012,.01,false);
     const bow=(y=.92)=>{if(k.bow){b('#ff8a3d',.25,y,.06,.06,.045,.035);b('#ff8a3d',.13,y+.04,.06,.06,.045,.035)}};
     const cute=(lc=c)=>{b(c,0,.3,0,.3,.28,.26);b(c,0,.72,0,.3,.27,.27);both(s=>{b(lc,s*.12,.04,.08,.09,.05,.1);b(lc,s*.27,.36,.05,.07,.1,.07)})};
-    const face=()=>{eyes(.1,.74,.25);cheeks(.17,.66,.22)};
+    const mouth=(y,z)=>both(s=>b(INK,s*.022,y,z,.024,.01,.008,false).rotation.z=s*.5);  // a tiny 'w' smile
+    const face=()=>{eyes(.1,.73,.25);cheeks(.175,.655,.22);mouth(.655,.268)};
     const B={
       bunny(){cute();face();both(s=>b(c,s*.1,1.06,0,.07,.2,.06))},
       bear(){cute();face();both(s=>b(c,s*.2,.95,0,.09,.09,.07));b('#fffaf3',0,.65,.22,.1,.07,.06);b(INK,0,.68,.28,.03,.022,.02,false);bow()},
@@ -264,6 +272,10 @@ const fx=(()=>{
         b('#fff3d6',0,.43,.092,.46,.4,.01,false,box);b('#ffe27a',.12,.58,.105,.14,.1,.02,true,box).rotation.z=.2;eyes(.1,.44,.105);cheeks(.17,.37,.1);smile(.36,.105)}
     };
     (B[k.kind]||B.bear)();
+    if(k.lvl>=3){const top=new T.Box3().setFromObject(inner).max.y;
+      if(k.lvl>=5){const g2='#ffd23f';b(g2,0,top+.03,0,.12,.07,.12,true,cyl).material.emissive.set('#4a3000');
+        for(let i=0;i<5;i++){const a=i/5*PI*2;b(g2,Math.sin(a)*.1,top+.1,Math.cos(a)*.1,.035,.08,.035,false,cone).material.emissive.set('#4a3000')}b('#ff5c93',0,top+.04,.12,.025,.025,.015,false)}
+      else{const h=b('#ff8a3d',.02,top+.1,0,.09,.2,.09,true,cone);h.rotation.z=-.18;b('#2fbfa8',.02,top+.04,0,.093,.03,.093,false,cyl);b('#ffd23f',.05,top+.21,0,.04,.04,.04)}}
     if(k.gold){const top=new T.Box3().setFromObject(inner).max.y,s=b('#ffe27a',0,top+.2,0,.06,.1,.06,true,oct);s.material.emissive.set('#7a5000');g.userData.spark=s}
     return g};
   const makeToy=k=>{const g=build(k);scene.add(g);toys.push(g);return g};
@@ -276,10 +288,10 @@ const fx=(()=>{
   const hop=g=>{if(g.userData.busy)return;g.userData.jump=performance.now();snd.squeak()};
   // shelf thumbnails: rendered once per toy look on a small second renderer
   const thumbs={};let tr=null,tS,tC;
-  api.thumb=k=>{const key=k.kind+k.col+(k.bow?1:0);if(key in thumbs)return thumbs[key];
+  api.thumb=k=>{const key=k.kind+k.col+(k.bow?1:0)+(k.lvl>=5?5:k.lvl>=3?3:0);if(key in thumbs)return thumbs[key];
     if(!tr){try{tr=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(e){return thumbs[key]=null}
-      tr.setPixelRatio(1);tr.setSize(224,224,false);tr.outputEncoding=T.sRGBEncoding;tS=new T.Scene();tS.add(new T.HemisphereLight(0xffffff,0xd8efc8,.36));
-      const l=new T.DirectionalLight(0xfff2dc,.55);l.position.set(2,4,5);tS.add(l);tC=new T.PerspectiveCamera(30,1,.1,20);tC.position.set(0,1.05,3.1);tC.lookAt(0,.6,0)}
+      tr.setPixelRatio(1);tr.setSize(256,256,false);tS=new T.Scene();tS.add(new T.HemisphereLight(0xffffff,0xe6efd6,.56));
+      const l=new T.DirectionalLight(0xfff6ea,.5);l.position.set(2,4,5);tS.add(l);tC=new T.PerspectiveCamera(30,1,.1,20);tC.position.set(0,1.05,3.1);tC.lookAt(0,.6,0)}
     const g=build(k);g.rotation.y=-.4;tS.add(g);tr.render(tS,tC);const u=tr.domElement.toDataURL();tS.remove(g);g.traverse(o=>o.material&&o.material.dispose());return thumbs[key]=u};
   // input
   const ray=new T.Raycaster(),ptr=new T.Vector2(),look={x:0,y:0};let down=null;
@@ -315,17 +327,19 @@ const fx=(()=>{
 const out=$('#out'),main=$('#main'),hint=$('#hint'),gt=$('#gt'),bank=$('#bank');
 $('#odds').innerHTML=Object.entries(R).map(([k,r])=>`<div style="background:${r.col}"><b>${r.w}%</b>${TYPES[k]}</div>`).join('');
 const pick=()=>{let t=Math.random()*100,r='c';for(const k of ['l','e','r','c']){if(t<R[k].w){r=k;break}t-=R[k].w}return one(MSGS.filter(d=>d.r===r))};
-const bumpCoin=()=>{const c=$('#coinIcon');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
-const renderPurse=()=>{$('#coinN').textContent=st.coins;$('#purseTip').textContent=st.coins?`coin${st.coins>1?'s':''} ready. Pop one in the machine!`:doneToday()?'coins. New coins tomorrow ☀':'coins. Write 5 good things to earn 5.'};
+const bumpCoin=()=>['#coinIcon','#mCoinIcon'].forEach(q=>{const c=$(q);c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')});
+const mobile=()=>matchMedia('(max-width:900px)').matches;
+const renderPurse=()=>{$('#coinN').textContent=st.coins;$('#mCoinN').textContent=st.coins;$('#purseTip').textContent=st.coins?`coin${st.coins>1?'s':''} ready. Pop one in the machine!`:doneToday()?'coins. New coins tomorrow ☀':'coins. Write 5 good things to earn 5.'};
 const setMode=m=>{mode=m;const busy=m==='rolling'||m==='opening';main.disabled=busy||((m==='idle'||m==='open')&&!st.coins);main.classList.toggle('busy',busy);
   main.textContent={idle:st.coins?'Insert a coin':'No coins yet',rolling:'Here it comes…',egg:'Open the capsule',opening:'Opening…',open:st.coins?'Insert another coin':'Out of coins'}[m];
   hint.innerHTML={idle:st.coins?'Click the machine or press <kbd>Space</kbd> to insert a coin':(doneToday()?'All out for today. New coins tomorrow ☀':'Write 5 good things to earn coins ☀'),rolling:'Clink! Here it comes…',egg:'Click the capsule or press <kbd>Enter</kbd>',opening:'',open:st.coins?'Press <kbd>Space</kbd> for another one':doneToday()?'That was today\'s last coin. See you tomorrow ☀':'Write 5 good things for more coins'}[m];
-  hint.style.opacity=m==='opening'?0:1;renderPurse()};
+  hint.style.opacity=m==='opening'?0:1;const mm=$('#mMain');mm.textContent=main.textContent;mm.disabled=main.disabled;mm.classList.toggle('busy',busy);renderPurse()};
 const nudge=()=>{hint.classList.remove('nudge');void hint.offsetWidth;hint.classList.add('nudge');if(doneToday())return;const f=gt.querySelector('input:placeholder-shown')||gt.querySelector('input');f.scrollIntoView({behavior:'smooth',block:'center'});f.focus({preventScroll:true})};
 const empty=()=>{out.innerHTML=st.coins?`<div class="box empty"><svg><use href="#coin"/></svg><h2>Coins ready!</h2><p>Insert a coin and see what the machine has for you.</p></div>`:''};
 const card=(d,isNew,toy)=>{const r=R[d.r];out.innerHTML=`<article class="card"><div class="ch" style="background-color:${r.col}"><svg class="deco"><use href="#${['','clover','smiley','sun','rainbow'][r.s]}"/></svg><span class="rar">${'★'.repeat(r.s)} ${TYPES[d.r]}${isNew?' · New!':''}</span><h3>${esc(d.t)}</h3></div>
-  <div class="cb"><p class="msg">${esc(d.m)}</p><p class="tip">${TIP[d.r]}</p>${toy?`<p class="toyl">Toy inside: <b>${esc(toy.name)}</b> from the ${toy.gold?'✦ golden ':''}${LINE[toy.line].n.toLowerCase()}.${toy.isNew?' New on your shelf!':' Tap it on the stage!'}</p>`:''}<button class="ghost" id="copy">Copy</button></div></article>`;
+  <div class="cb"><p class="msg">${esc(d.m)}</p><p class="tip">${TIP[d.r]}</p>${toy?`<p class="toyl">Toy inside: <b>${esc(toy.name)}</b> from the ${toy.gold?'✦ golden ':''}${LINE[toy.line].n.toLowerCase()}.${toyNote(toy.res)}</p>`:''}<button class="ghost" id="copy">Copy</button></div></article>`;
   $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(`Happy Gacha · ${TYPES[d.r]}: ${d.t}\n${d.m}`);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy',1600)}};
+const toyNote=r=>!r?'':r.isNew?' New on your shelf!':(r.newCol?' A new colour for your collection!':'')+(r.lvlUp?` Level up to ${'★'.repeat(r.lvl)}${r.lvl===3?', it earned a party hat!':r.lvl===5?', it earned a crown!':'!'}`:r.need?` ${r.need} more to ${'★'.repeat(r.lvl+1)}.`:' Max level!');
 const renderStats=()=>{$('#sStreak').textContent=streak().n;$('#sGood').textContent=Object.values(st.days).reduce((a,d)=>a+d.length,0);$('#sPulls').textContent=st.pulls};
 function act(){
   if(mode==='idle'||mode==='open'){if(!st.coins){nudge();return}
@@ -333,10 +347,10 @@ function act(){
     fx.insert(()=>{snd.crank();setTimeout(snd.drop,RM?0:950);fx.roll(pending,()=>{setMode('egg');const r=R[pending.r];
       out.innerHTML=`<div class="box empty"><svg><use href="#capsule"/></svg><h2>${'★'.repeat(r.s)} ${r.n} capsule!</h2><p>Tap it to see what's inside.</p></div>`})})}
   else if(mode==='egg'){setMode('opening');setTimeout(()=>snd.pop(R[pending.r].s),RM?0:300);
-    fx.open(()=>{const d=pending,isNew=!st.found.includes(d.id);if(isNew)st.found.push(d.id);st.cur=d.id;st.pend=false;save();fx.toy(d.toy);d.toy.isNew=addToy(d.toy);card(d,isNew,d.toy);setMode('open');
-      if(innerWidth<900)out.scrollIntoView({behavior:'smooth',block:'nearest'})})}
+    fx.open(()=>{const d=pending,isNew=!st.found.includes(d.id);if(isNew)st.found.push(d.id);st.cur=d.id;st.pend=false;save();d.toy.res=addToy(d.toy);d.toy.lvl=d.toy.res.lvl;fx.toy(d.toy);card(d,isNew,d.toy);setMode('open');
+      if(mobile())out.scrollIntoView({behavior:'smooth',block:'start'})})}
 }
-main.onclick=act;
+main.onclick=act;$('#mMain').onclick=act;
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if((e.code==='Space'&&mode!=='egg')||(e.code==='Enter'&&mode==='egg'&&!e.target.closest('button'))){e.preventDefault();act()}});
 
 /* journal: 5 good things -> 5 coins */
@@ -349,7 +363,7 @@ const syncJ=()=>{const done=doneToday();ins.forEach(x=>x.disabled=done);$('#jDon
   bank.disabled=n<5;bank.textContent=n<5?`Write ${5-n} more to get coins`:'Get 5 coins!'};
 gt.oninput=e=>{const was=e.target.parentElement.classList.contains('ok');st.draft=ins.map(x=>x.value);save();syncJ();if(!was&&e.target.value.trim())snd.tick()};
 gt.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const i=ins.indexOf(e.target);if(i<4)ins[i+1].focus();else if(!bank.disabled)bank.click()}};
-const flyCoins=(n,done)=>{const a=bank.getBoundingClientRect(),b=$('#coinIcon').getBoundingClientRect();let left=n;
+const flyCoins=(n,done)=>{const a=bank.getBoundingClientRect(),b=$(mobile()?'#mCoinIcon':'#coinIcon').getBoundingClientRect();let left=n;
   for(let i=0;i<n;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','svg');c.classList.add('flycoin');c.innerHTML='<use href="#coin"/>';document.body.appendChild(c);
     const x0=a.left+a.width/2-17+(i-2)*30,y0=a.top,x1=b.left+b.width/2-17,y1=b.top+b.height/2-17,mx=(x0+x1)/2,my=Math.min(y0,y1)-120;
     const an=c.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`},{transform:`translate(${mx}px,${my}px) scale(1.2) rotate(180deg)`,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.8) rotate(360deg)`}],{duration:RM?1:750,delay:RM?0:i*110,easing:'ease-in-out',fill:'both'});
@@ -364,24 +378,29 @@ bank.onclick=()=>{if(doneToday())return;const items=ins.map(x=>x.value.trim()).f
 /* jar */
 const fmt=d=>{const t=today(),y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');if(d===t)return'Today';if(d===y)return'Yesterday';
   return new Date(d+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})};
-const renderJar=()=>{const days=Object.keys(st.days).sort().reverse(),total=days.reduce((a,d)=>a+st.days[d].length,0);
-  $('#jarNote').textContent=`${total} good thing${total===1?'':'s'} across ${days.length} day${days.length===1?'':'s'}`;
-  $('#jar').innerHTML=days.length?days.map(d=>`<article class="day"><h3>${fmt(d)}<small>${st.days[d].length} ✿</small></h3><ul>${st.days[d].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')
+const renderJar=()=>{const days=[...new Set([...Object.keys(st.days),...photos.map(p=>p.date)])].sort().reverse(),total=Object.values(st.days).reduce((a,d)=>a+d.length,0);
+  $('#jarNote').textContent=`${total} good thing${total===1?'':'s'}${photos.length?` · ${photos.length} photo${photos.length===1?'':'s'}`:''} across ${days.length} day${days.length===1?'':'s'}`;
+  $('#jar').innerHTML=days.length?days.map(d=>{const ps=dayPhotos(d),l=st.days[d]||[];return`<article class="day"><h3>${fmt(d)}<small>${l.length} ✿</small></h3>${ps.length?`<div class="dphotos">${ps.map(p=>`<button data-view="${p.id}" aria-label="View photo"><img src="${pURL(p)}" alt="" loading="lazy"></button>`).join('')}</div>`:''}<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`}).join('')
     :'<div class="day blank">Your good things will collect here, day by day.</div>'};
 
 /* toy shelf */
 const shelfEl=$('#shelf'),toyInfo=$('#toyInfo');
-const renderShelf=fresh=>{const have=Object.keys(shelf).length,golds=Object.values(shelf).filter(e=>e.gold).length;
-  $('#sToys').textContent=`${have}/${TOYS.length}`;$('#shelfNote').textContent=`${have}/${TOYS.length} toys${golds?` · ${golds} golden ✦`:''}`;
+const renderShelf=fresh=>{const es=Object.values(shelf),have=es.length,cols=es.reduce((a,e)=>a+e.cols.length,0),golds=es.filter(e=>e.cols.includes(GOLD)).length;
+  $('#sToys').textContent=`${have}/${TOYS.length}`;$('#shelfNote').textContent=`${have}/${TOYS.length} toys · ${cols}/${ALLCOLS} colours${golds?` · ${golds} golden ✦`:''}`;
   shelfEl.innerHTML=['c','u'].map(L=>{const list=TOYS.filter(t=>t[2]===L);
     return`<div class="sline ${L}"><h3><i style="background:${LINE[L].col}"></i>${LINE[L].n} <small>${list.filter(t=>shelf[t[0]]).length}/${list.length}</small></h3><div class="srow">${list.map(t=>{
-      const e=shelfToy(t[0]),look=e||{kind:t[0],col:(t[3]||TC)[0][1]},u=fx.thumb(look),pic=u?`<img src="${u}" alt="">`:`<i class="dot" style="--c:${look.col}"></i>`;
-      return e?`<button class="toy${e.gold?' gold':''}${fresh===t[0]?' pop':''}" data-k="${t[0]}" aria-label="${esc(e.name)}, owned ${shelf[t[0]].n}">${pic}<b class="cnt">×${shelf[t[0]].n}</b><span class="tn">${esc(e.name)}</span></button>`
-        :`<div class="toy no">${pic}<span class="tn">???</span></div>`}).join('')}</div></div>`}).join('')};
-const addToy=t=>{const e=shelf[t.kind],isNew=!e,keep=e&&e.gold&&!t.gold;
-  shelf[t.kind]={n:(e?e.n:0)+1,col:keep?e.col:t.col,name:keep?e.name:t.name,gold:keep||t.gold,bow:keep?e.bow:t.bow};saveShelf();renderShelf(t.kind);return isNew};
-shelfEl.onclick=e=>{const b=e.target.closest('button.toy');if(!b)return;const t=shelfToy(b.dataset.k),d=toyDef(t.kind);
-  toyInfo.innerHTML=`<b>${esc(t.name)}</b> · ${t.gold?'✦ Golden · ':''}${LINE[d[2]].n} · ×${shelf[t.kind].n} · ${esc(d[4])} <i>(Now on the stage!)</i>`;
+      const e=shelf[t[0]],k=shelfToy(t[0]),look=k||{kind:t[0],col:pal(t)[0][1]},u=fx.thumb(look),pic=u?`<img src="${u}" alt="">`:`<i class="dot" style="--c:${look.col}"></i>`;
+      const dots=`<span class="cdots" aria-hidden="true">${[...pal(t).map(c=>c[1]),GOLD].map(c=>`<i class="${e&&e.cols.includes(c)?'on':''}${c===GOLD?' g':''}" style="--c:${c}"></i>`).join('')}</span>`;
+      return e?`<button class="toy${k.gold?' gold':''}${fresh===t[0]?' pop':''}" data-k="${t[0]}" aria-label="${esc(k.name)}, level ${k.lvl}, ${e.n} copies, ${e.cols.length} colours">${dots}<b class="lv">${'★'.repeat(k.lvl)}</b><b class="cnt">×${e.n}</b>${pic}<span class="tn">${esc(k.name)}</span></button>`
+        :`<div class="toy no">${dots}${pic}<span class="tn">???</span></div>`}).join('')}</div></div>`}).join('')};
+const addToy=t=>{const e=shelf[t.kind],before=e?lvlOf(e.n):0,n=(e?e.n:0)+1,newCol=!e||!e.cols.includes(t.col);
+  shelf[t.kind]={n,cols:e?(newCol?[...e.cols,t.col]:e.cols):[t.col],col:t.col,bow:e?e.bow:t.bow};saveShelf();renderShelf(t.kind);
+  return{isNew:!e,newCol,lvl:lvlOf(n),lvlUp:lvlOf(n)>before&&!!e,need:toNext(n)}};
+// tap a toy: send it to the stage, cycling through the colours you've found
+shelfEl.onclick=e=>{const b=e.target.closest('button.toy');if(!b)return;const k=b.dataset.k,s=shelf[k],d=toyDef(k);
+  if(s.cols.length>1&&b.dataset.seen)s.col=s.cols[(s.cols.indexOf(s.col)+1)%s.cols.length];saveShelf();
+  const t=shelfToy(k),r=toNext(s.n);renderShelf();const nb=shelfEl.querySelector(`[data-k="${k}"]`);if(nb){nb.dataset.seen=1;nb.focus({preventScroll:true})}
+  toyInfo.innerHTML=`<b>${esc(t.name)}</b> · ${LINE[d[2]].n} · ${'★'.repeat(t.lvl)} (${s.n} cop${s.n===1?'y':'ies'}${r?`, ${r} more to ${'★'.repeat(t.lvl+1)}`:', max level'}) · ${s.cols.length}/${pal(d).length+1} colours · ${esc(d[4])} <i>${s.cols.length>1?'Tap again for the next colour.':'Now on the stage!'}</i>`;
   if(mode!=='rolling'&&mode!=='opening')fx.toy(t)};
 
 /* sound toggles */
@@ -414,8 +433,9 @@ const renderCal=()=>{const [y,mo]=calM.split('-').map(Number),first=new Date(y,m
   let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<div class="wd">${w}</div>`).join('')+'<div class="cd pad"></div>'.repeat(pad);
   const count=[0,0,0,0,0,0];
   for(let i=1;i<=nd;i++){const d=`${calM}-${String(i).padStart(2,'0')}`,m=st.mood[d],on=has(d),sk=skips.includes(d);if(m)count[m]++;
-    const icon=m?faceSVG(m):on?'<svg><use href="#sun"/></svg>':sk?'<span class="sk" aria-hidden="true">☁</span>':'';
+    let icon=m?faceSVG(m):on?'<svg><use href="#sun"/></svg>':sk?'<span class="sk" aria-hidden="true">☁</span>':'';
     const lab=`${d}${on?`, ${st.days[d].length} good things`:''}${m?`, mood ${MOODS[m-1][0]}`:''}${sk?', free skip':''}`;
+    if(photos.some(p=>p.date===d))icon+='<i class="ph" aria-hidden="true"></i>';
     h+=`<div class="cd${on?' on':''}${sk?' skip':''}${d===t?' today':''}${d>t?' fut':''}" title="${lab}" aria-label="${lab}"><b>${i}</b>${icon}</div>`}
   $('#calGrid').innerHTML=h;
   $('#stN').textContent=n;$('#stBest').textContent=`Best: ${Math.max(st.best,n)} day${Math.max(st.best,n)===1?'':'s'}`;
@@ -427,33 +447,77 @@ const renderCal=()=>{const [y,mo]=calM.split('-').map(Number),first=new Date(y,m
 $('#calPrev').onclick=()=>{calM=addDays(calM+'-01',-1).slice(0,7);renderCal()};
 $('#calNext').onclick=()=>{const [y,m]=calM.split('-').map(Number);calM=new Date(y,m,1).toLocaleDateString('en-CA').slice(0,7);renderCal()};
 
-/* "from your jar": resurfaces a past good thing, anniversaries first */
-const memo=$('#memo');let memoLast='';
-const renderMemo=(again)=>{const t=today(),past=Object.keys(st.days).filter(d=>d<t&&st.days[d].length);if(!past.length){memo.hidden=true;return}memo.hidden=false;
-  const ann=[[365,'One year ago today'],[30,'One month ago today'],[7,'One week ago today']].map(([n,l])=>[addDays(t,-n),l]).filter(([d])=>has(d));
-  let d,label;if(!again&&ann.length)[d,label]=ann[0];else{d=one(past);const g=gap(d,t);label=g===1?'Yesterday':g<14?`${g} days ago`:g<60?`${Math.round(g/7)} weeks ago`:g<730?`${Math.round(g/30)} months ago`:`${Math.round(g/365)} years ago`}
-  let x=one(st.days[d]);for(let i=0;i<6&&x===memoLast&&past.length+st.days[d].length>2;i++){d=one(past);x=one(st.days[d])}memoLast=x;
-  $('#memoWhen').textContent=label;$('#memoT').textContent=x};
-$('#memoNext').onclick=()=>{snd.tap();renderMemo(true)};
+/* photos: resized on this device and kept in IndexedDB (localStorage is far too small for images) */
+const PDB=(()=>{let p=null;const db=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('happyGacha',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+  const run=(mode,fn)=>db().then(d=>new Promise((res,rej)=>{const t=d.transaction('photos',mode),q=fn(t.objectStore('photos'));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>rej(t.error)}));
+  return{all:()=>run('readonly',s=>s.getAll()),put:o=>run('readwrite',s=>s.put(o)),del:id=>run('readwrite',s=>s.delete(id)),clear:()=>run('readwrite',s=>s.clear())}})();
+const MAXP=3,PID=/^p[a-z0-9]{4,24}$/;
+const purls={},pURL=p=>purls[p.id]||(purls[p.id]=URL.createObjectURL(p.blob));
+const dayPhotos=d=>photos.filter(p=>p.date===d).sort((a,b)=>a.t-b.t);
+const shrink=async f=>{let img;try{img=await createImageBitmap(f)}catch(_){img=await new Promise((res,rej)=>{const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=rej;i.src=u})}
+  const k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return new Promise(res=>c.toBlob(res,'image/jpeg',.82))};
+const pNote=$('#pNote');
+const renderPhotos=msg=>{const ps=dayPhotos(today());
+  $('#pThumbs').innerHTML=ps.map(p=>`<div class="pwrap"><button class="pth" data-view="${p.id}" aria-label="View photo"><img src="${pURL(p)}" alt=""></button><button class="pdel" data-del="${p.id}" aria-label="Remove photo">×</button></div>`).join('');
+  $('#pAdd').hidden=ps.length>=MAXP;pNote.textContent=msg||(ps.length?`${ps.length}/${MAXP} photos today. They stay on this device.`:`Add up to ${MAXP} photos of today. They stay on this device.`)};
+$('#pAdd').onclick=()=>$('#pFile').click();
+$('#pFile').onchange=async e=>{const fs=[...e.target.files].filter(f=>f.type.startsWith('image/')),d=today();e.target.value='';let bad=0;
+  for(const f of fs.slice(0,MAXP-dayPhotos(d).length)){try{const blob=await shrink(f);if(!blob)throw 0;const p={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:d,t:Date.now(),blob};await PDB.put(p);photos.push(p)}catch(_){bad++}}
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});  // ask the browser not to clear photos
+  renderPhotos(bad?'Couldn\'t read that photo. Try a JPEG or PNG.':'');renderJar();renderCal();renderMemo();snd.tick()};
+$('#pThumbs').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b)return;
+  if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='Remove';setTimeout(()=>{b.classList.remove('arm');b.textContent='×'},3000);return}  // two taps, so a slip can't delete a photo
+  const id=b.dataset.del;await PDB.del(id).catch(()=>{});photos=photos.filter(p=>p.id!==id);if(purls[id]){URL.revokeObjectURL(purls[id]);delete purls[id]}renderPhotos();renderJar();renderCal();renderMemo()};
+const lb=$('#lb');
+document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(!v)return;const p=photos.find(x=>x.id===v.dataset.view);if(!p)return;
+  $('#lbImg').src=pURL(p);$('#lbCap').textContent=`${fmt(p.date)}${st.days[p.date]?' · '+st.days[p.date].slice(0,3).join(' · '):''}`;lb.showModal()});
+$('#lbClose').onclick=()=>lb.close();lb.onclick=e=>{if(e.target===lb)lb.close()};
 
-/* backup & restore: everything lives in this browser, so let people keep a copy */
+/* memory gacha: a free capsule with one past good thing or photo. Photos come up more often, anniversaries first */
+const memo=$('#memo'),memoOut=$('#memoOut');let drawn=0,lastMem=null;
+const memPool=()=>{const t=today(),pool=[];for(const d in st.days)if(d<t)for(const x of st.days[d])pool.push({d,text:x,w:1});for(const p of photos)if(p.date<t)pool.push({d:p.date,photo:p,w:3});return pool};
+const ago=d=>{const g=gap(d,today());return g===1?'Yesterday':g<14?`${g} days ago`:g<60?`${Math.round(g/7)} weeks ago`:g<730?`${Math.round(g/30)} months ago`:`${Math.round(g/365)} years ago`};
+const renderMemo=()=>{const pool=memPool();memo.hidden=!pool.length;const np=pool.filter(x=>x.photo).length,nt=pool.length-np;
+  $('#memoCount').textContent=`${nt} memor${nt===1?'y':'ies'}${np?` · ${np} photo${np===1?'':'s'}`:''}`};
+const drawMemo=()=>{const pool=memPool();if(!pool.length)return;const t=today();let label=null,cand=pool;
+  if(!drawn){const ann=[[365,'One year ago today'],[30,'One month ago today'],[7,'One week ago today']].map(([n,l])=>[addDays(t,-n),l]).find(([d])=>pool.some(x=>x.d===d));if(ann){label=ann[1];cand=pool.filter(x=>x.d===ann[0])}}
+  if(cand.length>1)cand=cand.filter(x=>x!==lastMem&&!(lastMem&&x.photo&&x.photo===lastMem.photo)&&!(lastMem&&x.text&&x.text===lastMem.text&&x.d===lastMem.d));
+  let r=Math.random()*cand.reduce((a,x)=>a+x.w,0),m=cand[0];for(const x of cand)if((r-=x.w)<0){m=x;break}
+  drawn++;lastMem=m;label=label||ago(m.d);$('#memoDraw').disabled=true;snd.crank();
+  memoOut.innerHTML='<svg class="mcap" aria-hidden="true"><use href="#capsule"/></svg>';
+  setTimeout(()=>{snd.pop(m.photo?3:2);const list=st.days[m.d]||[],main=m.text||list[0]||'A happy moment',rest=list.filter(x=>x!==main).slice(0,3);
+    memoOut.innerHTML=`<div class="mcard">${m.photo?`<img src="${pURL(m.photo)}" alt="Photo from ${esc(fmt(m.d))}" data-view="${m.photo.id}">`:''}<span class="mwhen">${esc(label)} · ${esc(fmt(m.d))}</span><p class="mtext">${esc(main)}</p>${rest.length?`<p class="mmore">Also that day: ${rest.map(esc).join(' · ')}</p>`:''}</div>`;
+    const b=$('#memoDraw');b.disabled=false;b.textContent='✿ Draw another'},RM?0:700)};
+$('#memoDraw').onclick=drawMemo;
+
+/* backup & restore: everything lives in this browser, so let people keep a copy (photos included) */
 const bkStatus=$('#bkStatus');
 const renderBackup=()=>{const total=Object.values(st.days).reduce((a,d)=>a+d.length,0),g=st.backup?gap(st.backup,today()):null;
   bkStatus.textContent=st.backup?`Last backup: ${g===0?'today':g===1?'yesterday':g+' days ago'}.`:'No backup yet.';
-  bkStatus.classList.toggle('warn',total>=15&&(g===null||g>=14));if(bkStatus.classList.contains('warn'))bkStatus.textContent+=' Time to save one ☀'};
-$('#bkSave').onclick=()=>{st.backup=today();save();const data={app:'happy-gacha',v:1,saved:new Date().toISOString(),state:st,shelf};
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download=`happy-gacha-backup-${today()}.json`;
-  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);renderBackup()};
+  bkStatus.classList.toggle('warn',(total>=15||photos.length>0)&&(g===null||g>=14));if(bkStatus.classList.contains('warn'))bkStatus.textContent+=' Time to save one ☀'};
+const toData=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(f.result);f.onerror=rej;f.readAsDataURL(b)});
+const fromData=u=>{const i=u.indexOf(','),bin=atob(u.slice(i+1)),a=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)a[k]=bin.charCodeAt(k);return new Blob([a],{type:u.slice(5,u.indexOf(';'))})};
+$('#bkSave').onclick=async()=>{const btn=$('#bkSave');btn.disabled=true;
+  try{st.backup=today();save();const ph=await Promise.all(photos.map(async p=>({id:p.id,date:p.date,t:p.t,data:await toData(p.blob)})));
+    const data={app:'happy-gacha',v:2,saved:new Date().toISOString(),state:st,shelf,photos:ph};
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=`happy-gacha-backup-${today()}.json`;
+    document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}finally{btn.disabled=false}renderBackup()};
 const bkFile=$('#bkFile'),bkAsk=$('#bkAsk');let restoreData=null;
 $('#bkLoad').onclick=()=>bkFile.click();
 bkFile.onchange=async()=>{const f=bkFile.files[0];bkFile.value='';if(!f)return;restoreData=null;
-  try{if(f.size>5e6)throw 0;const j=JSON.parse(await f.text());if(!j||j.app!=='happy-gacha'||!j.state)throw 0;
-    const s=cleanState(j.state),sh=cleanShelf(j.shelf),days=Object.keys(s.days),total=days.reduce((a,d)=>a+s.days[d].length,0);restoreData={s,sh};
-    bkAsk.innerHTML=`<p>This backup from <b>${esc(String(j.saved||'').slice(0,10)||'an unknown date')}</b> has <b>${total}</b> good things over ${days.length} day${days.length===1?'':'s'}, <b>${Object.keys(sh).length}</b> toys and ${s.coins} coin${s.coins===1?'':'s'}. Replace what's in this browser with it?</p><div class="acts"><button class="btn sm" id="bkYes">Replace</button><button class="ghost" id="bkNo">Cancel</button></div>`}
+  try{if(f.size>300e6)throw 0;const j=JSON.parse(await f.text());if(!j||j.app!=='happy-gacha'||!j.state)throw 0;
+    const s=cleanState(j.state),sh=cleanShelf(j.shelf),days=Object.keys(s.days),total=days.reduce((a,d)=>a+s.days[d].length,0);
+    const ph=(Array.isArray(j.photos)?j.photos:[]).filter(p=>p&&PID.test(p.id)&&DATE.test(p.date)&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.data)).map(p=>({id:p.id,date:p.date,t:+p.t||0,data:p.data}));
+    restoreData={s,sh,ph};
+    bkAsk.innerHTML=`<p>This backup from <b>${esc(String(j.saved||'').slice(0,10)||'an unknown date')}</b> has <b>${total}</b> good things over ${days.length} day${days.length===1?'':'s'}, <b>${ph.length}</b> photo${ph.length===1?'':'s'}, <b>${Object.keys(sh).length}</b> toys and ${s.coins} coin${s.coins===1?'':'s'}. Replace what's in this browser with it?</p><div class="acts"><button class="btn sm" id="bkYes">Replace</button><button class="ghost" id="bkNo">Cancel</button></div>`}
   catch(e){bkAsk.innerHTML='<p>That file isn\'t a Happy Gacha backup.</p>'}
   bkAsk.hidden=false};
-bkAsk.onclick=e=>{if(e.target.id==='bkNo'){bkAsk.hidden=true;restoreData=null}
-  if(e.target.id==='bkYes'&&restoreData){try{localStorage.setItem('happyGacha.v1',JSON.stringify(restoreData.s));localStorage.setItem('happyGacha.shelf',JSON.stringify(restoreData.sh))}catch(_){}location.reload()}};
+bkAsk.onclick=async e=>{if(e.target.id==='bkNo'){bkAsk.hidden=true;restoreData=null}
+  if(e.target.id==='bkYes'&&restoreData){e.target.disabled=true;e.target.textContent='Restoring…';
+    try{await PDB.clear();for(const p of restoreData.ph)await PDB.put({id:p.id,date:p.date,t:p.t,blob:fromData(p.data)});
+      localStorage.setItem('happyGacha.v1',JSON.stringify(restoreData.s));localStorage.setItem('happyGacha.shelf',JSON.stringify(restoreData.sh))}catch(_){}
+    location.reload()}};
 
 /* install as an app + offline */
 let installEvt=null;const instB=$('#install');
@@ -462,9 +526,11 @@ instB.onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installE
 addEventListener('appinstalled',()=>{instB.hidden=true});
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
-syncJ();renderJar();renderShelf();renderStats();renderMoods();renderCal();renderMemo();renderBackup();
+let photos=[];
+syncJ();renderShelf();renderStats();renderMoods();renderJar();renderCal();renderMemo();renderPhotos();renderBackup();
+PDB.all().then(all=>{photos=(all||[]).filter(p=>p&&PID.test(p.id)&&DATE.test(p.date)&&p.blob instanceof Blob);renderJar();renderCal();renderMemo();renderPhotos();renderBackup()}).catch(()=>{$('#pAdd').hidden=true;pNote.textContent='Photos aren\'t available in this browser (private mode?).'});
 // a new day unlocks the journal again, even if the tab stayed open overnight
-addEventListener('visibilitychange',()=>{if(document.hidden)return;syncJ();renderJar();renderMoods();renderCal();renderMemo();renderBackup();renderStats();if(mode==='idle'||mode==='open')setMode(mode)});
+addEventListener('visibilitychange',()=>{if(document.hidden)return;syncJ();renderJar();renderMoods();renderCal();renderMemo();renderPhotos();renderBackup();renderStats();if(mode==='idle'||mode==='open')setMode(mode)});
 const cur=MSGS.find(m=>m.id===st.cur);
 if(cur){card(cur,false);setMode('open')}else{setMode('idle');empty()}
 }

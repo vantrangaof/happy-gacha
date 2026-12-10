@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffd23f">
 <meta name="description" content="Write 5 good things a day, earn coins, open capsules for happy messages and toys.">
@@ -124,8 +124,8 @@ main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;a
 .sline h3{font-size:21px;display:flex;align-items:center;gap:8px;margin:0 0 8px}
 .sline h3 i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink)}
 .sline h3 small{font:900 13px Nunito,sans-serif;color:var(--soft)}
-.srow{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-auto-rows:150px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 6px 0 var(--ink);
-  background:linear-gradient(transparent 0 126px,var(--ink) 126px 129px,#7fd6c5 129px 133px,#4fbfaa 133px 147px,var(--ink) 147px 150px) 0 0/100% 150px,
+.srow{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));grid-auto-rows:170px;border:3px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 6px 0 var(--ink);
+  background:linear-gradient(transparent 0 146px,var(--ink) 146px 149px,#7fd6c5 149px 153px,#4fbfaa 153px 167px,var(--ink) 167px 170px) 0 0/100% 170px,
   radial-gradient(rgba(255,255,255,.75) 2.5px,transparent 3px) 0 0/18px 18px,#fff4c4}
 .sline.u .srow{background-color:#e6ddff}
 .toy{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 4px 24px;background:none;border:0;font:inherit;color:inherit;cursor:pointer}
@@ -133,7 +133,12 @@ main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;a
 .toy .dot{width:56px;margin-bottom:10px;border-radius:50%;border:3px solid var(--ink);background:var(--c)}
 .toy:hover img,.toy:focus-visible img{transform:translateY(-6px) rotate(-4deg)}
 .toy .tn{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);max-width:calc(100% - 8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--cream);border:2px solid var(--ink);border-radius:7px;padding:0 7px;font:900 11px/1.5 Nunito,sans-serif}
-.toy .cnt{position:absolute;top:8px;right:6px;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 6px;font:900 11px/1.5 Nunito,sans-serif}
+.toy .cdots{position:absolute;top:9px;left:50%;transform:translateX(-50%);display:flex;gap:3px}
+.toy .cdots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;opacity:.45}
+.toy .cdots i.on{background:var(--c);opacity:1}
+.toy .cdots i.g{border-radius:2px;transform:rotate(45deg) scale(.85)}
+.toy .lv{position:absolute;top:24px;left:6px;font:900 11px/1 Nunito,sans-serif;color:var(--tang);-webkit-text-stroke:.3px var(--ink);letter-spacing:-1px}
+.toy .cnt{position:absolute;top:22px;right:6px;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 6px;font:900 11px/1.5 Nunito,sans-serif}
 .toy.gold img{filter:drop-shadow(0 0 7px #ffd23f) drop-shadow(0 0 2px #fff6c0)}
 .toy.gold .tn{background:var(--sun)}
 .toy.no{cursor:default}
@@ -198,7 +203,72 @@ main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;a
 @media(max-width:900px){.calwrap{grid-template-columns:minmax(0,1fr)}}
 footer{font-size:14px;text-align:center;padding:36px 16px 30px;font-weight:800}
 footer span{background:var(--cream);border:2.5px solid var(--ink);border-radius:12px;padding:6px 16px;display:inline-block}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.stage{position:relative;top:0;min-height:min(72vh,540px)}}
+/* photos */
+.photos{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
+.pthumbs{display:flex;flex-wrap:wrap;gap:10px}
+.pwrap{position:relative}
+.pth{display:block;width:64px;height:64px;padding:0;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in}
+.pth img{width:100%;height:100%;object-fit:cover;display:block}
+.pdel{position:absolute;top:-9px;right:-9px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;border:2px solid var(--ink);background:#fff;font:900 13px/1 Nunito,sans-serif;cursor:pointer}
+.pdel.arm{background:#ff8a7a;color:#fff}
+.pnote{margin:6px 0 0;font-size:13px;color:var(--soft);font-weight:800}
+.dphotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:2px 0 8px}
+.dphotos button{padding:0;aspect-ratio:1;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
+.dphotos img{width:100%;height:100%;object-fit:cover;display:block}
+.cd i.ph{position:absolute;top:4px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--tang);border:1.5px solid var(--ink)}
+#lb{border:3px solid var(--ink);border-radius:20px;padding:12px;background:var(--cream);color:var(--ink);max-width:min(92vw,900px);box-shadow:0 8px 0 var(--ink)}
+#lb::backdrop{background:rgba(59,47,74,.6)}
+#lb img{display:block;max-width:100%;max-height:70vh;border-radius:12px;margin:0 auto}
+#lb p{margin:10px 4px;font-weight:800}
+/* memory gacha */
+.memo-lead{margin:0;color:var(--soft);font-weight:800}
+.memo .btn{margin-top:12px}
+.mcap{display:block;width:90px;height:90px;margin:4px auto;animation:shake .65s}
+@keyframes shake{20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg) scale(1.12)}}
+.mcard{animation:rise .5s cubic-bezier(.2,1.4,.4,1)}
+.mcard img{display:block;width:100%;max-height:340px;object-fit:cover;border:3px solid var(--ink);border-radius:16px;margin-bottom:10px;background:#fff;cursor:zoom-in}
+.mwhen{display:inline-block;background:var(--sun);border:2px solid var(--ink);border-radius:8px;padding:0 8px;font-weight:900;font-size:13px;margin-bottom:4px}
+.mtext{font:800 23px/1.3 "Baloo 2",sans-serif;margin:0}
+.mmore{margin:6px 0 0;color:var(--soft);font-weight:700;font-size:14px}
+/* mobile: bottom action bar, shorter stage, journal and memories first */
+.mbar{display:none}
+#out,#memo,#journal{scroll-margin:16px 0 110px}
+@media(max-width:900px){
+  main{grid-template-columns:minmax(0,1fr);gap:16px}
+  .stage{position:relative;top:0;min-height:0;height:min(56vh,460px);border-radius:24px}
+  .purseBox{display:none}
+  .side{gap:16px}
+  #out{order:1}.memo{order:2}#journal{order:3}
+  .mbar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:rgba(255,253,244,.97);border-top:3px solid var(--ink)}
+  .mbar .btn{flex:1;margin:0;min-height:52px;font-size:19px}
+  .mcoin{display:flex;align-items:center;gap:6px;font:800 30px/1 "Baloo 2",sans-serif}
+  .mcoin svg{width:42px;height:42px}
+  .mcoin.bump{animation:bump .35s}
+  body{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .wrap{padding:0 max(14px,env(safe-area-inset-left))}
+  header{padding-block:calc(14px + env(safe-area-inset-top)) 12px}
+  .title{gap:10px}
+  .title>svg{width:54px;height:54px}
+  h1{font-size:42px;-webkit-text-stroke:7px var(--ink);text-shadow:0 5px 0 var(--ink)}
+  .sub{font-size:11px;white-space:nowrap;padding:2px 9px}
+  .stage .stk{zoom:.68}
+  .hdr-r{width:100%;gap:8px}
+  .stats{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .stat{padding:4px 2px;font-size:10px;line-height:1.25;border-radius:12px;box-shadow:0 3px 0 var(--ink)}
+  .stat b{font-size:21px}
+  .tog{min-height:40px;padding:8px 12px;font-size:13px}
+  .box{padding:16px;border-radius:20px}
+  .sec{margin-top:28px}
+  .sech h2{font-size:29px}
+  .hint{bottom:10px;font-size:13px;padding:5px 12px}
+  .ch h3{margin-right:60px}
+  .msg{font-size:18px}
+  .jar{grid-template-columns:minmax(0,1fr)}
+  .day:nth-child(n){transform:none}
+  .calnav h3{font-size:21px}
+  .cd b{font-size:10px;left:4px}
+  footer{padding-top:28px}
+}
 @media(max-width:480px){.srow{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.stat{padding:5px 10px}.stat b{font-size:21px}.hint{font-size:13px}.stk.hide-s{display:none}.title>svg{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -235,21 +305,23 @@ footer span{background:var(--cream);border:2.5px solid var(--ink);border-radius:
   </section>
 
   <aside class="side">
-    <div class="box">
+    <div class="box purseBox">
       <div class="purse"><div class="coinbig" id="coinIcon"><svg><use href="#coin"/></svg></div><div><b id="coinN">0</b><p id="purseTip">coins. Write 5 good things to earn 5.</p></div></div>
       <button class="btn teal" id="main">Insert a coin</button>
       <div class="odds" id="odds"></div>
     </div>
     <div id="out" aria-live="polite"></div>
     <div class="box memo" id="memo" hidden>
-      <div class="step"><i>↺</i><h2>From your jar</h2><small id="memoWhen"></small></div>
-      <p class="memo-t" id="memoT"></p>
-      <button class="ghost" id="memoNext">Another one ↻</button>
+      <div class="step"><i>✿</i><h2>Memory gacha</h2><small id="memoCount"></small></div>
+      <div id="memoOut" aria-live="polite"><p class="memo-lead">Draw a happy moment from your past. It's free, as many times as you like.</p></div>
+      <button class="btn teal" id="memoDraw">✿ Draw a memory</button>
     </div>
     <div class="box" id="journal">
       <div class="step"><i>✎</i><h2>Today's good things</h2><small id="jCount">0/5</small></div>
       <div class="moods" id="moods"></div>
       <ol class="gt" id="gt"></ol>
+      <div class="photos"><div class="pthumbs" id="pThumbs"></div><button class="ghost" id="pAdd">📷 Add a photo</button><input type="file" id="pFile" accept="image/*" multiple hidden></div>
+      <p class="pnote" id="pNote"></p>
       <button class="btn" id="bank" disabled>Write all 5 to get coins</button>
       <p class="done" id="jDone" hidden></p>
     </div>
@@ -283,7 +355,7 @@ footer span{background:var(--cream);border:2.5px solid var(--ink);border-radius:
 
 <section class="sec" aria-labelledby="shelfH">
   <div class="sech"><h2 id="shelfH">Toy shelf</h2><p id="shelfNote">0/18 toys</p></div>
-  <p class="sinfo" id="toyInfo" aria-live="polite">Every capsule has a toy inside. Rarer capsules hide more unique toys, and golden toys are very rare. Tap a toy to bring it to the stage.</p>
+  <p class="sinfo" id="toyInfo" aria-live="polite">Every capsule has a toy inside. Each toy comes in several colours plus a very rare golden one. Repeats level a toy up: ★3 earns a party hat, ★5 a crown. Tap a toy to bring it to the stage, and tap again to switch colours.</p>
   <div id="shelf"></div>
 </section>
 
@@ -298,6 +370,8 @@ footer span{background:var(--cream);border:2.5px solid var(--ink);border-radius:
 </section>
 </div>
 <footer><span>Notice the good stuff. It adds up ☀</span></footer>
+<dialog id="lb" aria-label="Photo"><img id="lbImg" alt=""><p id="lbCap"></p><button class="ghost" id="lbClose">Close</button></dialog>
+<div class="mbar" id="mbar"><div class="mcoin" id="mCoinIcon"><svg><use href="#coin"/></svg><b id="mCoinN">0</b></div><button class="btn teal" id="mMain">Insert a coin</button></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha512-dLxUelApnYxpLt6K2iomGngnHO83iUvZytA3YjDUCjT0HDOHKXnVYdf3hU4JjM8uEhxf9nD1/ey98U3t2vZ0qQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="app.js"></script>
