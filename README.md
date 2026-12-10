@@ -8,7 +8,7 @@ A sunny 3D capsule machine for noticing the good stuff.
 
 ## How it works
 
-1. **Write 5 good things** that happened today, then press "Get 5 coins".
+1. **Write 5 good things** that happened today, then press "Get 5 coins". You can do this once a day; unused coins carry over.
 2. **Insert a coin**: click the machine, the button, or press Space. The coin drops in the slot, the crank turns and a capsule rolls out.
 3. **Open the capsule**: click it or press Enter to get a random happy message and a toy.
 

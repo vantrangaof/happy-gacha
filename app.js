@@ -38,11 +38,12 @@ const $=s=>document.querySelector(s);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const one=a=>a[Math.floor(Math.random()*a.length)];
 const today=()=>new Date().toLocaleDateString('en-CA');
-let st={coins:0,pulls:0,found:[],days:{},draft:['','','','',''],cur:null,pend:false},mode='idle',pending=null;
+let st={coins:0,pulls:0,found:[],days:{},draft:['','','','',''],cur:null,pend:false,banked:''},mode='idle',pending=null;
 try{const s=JSON.parse(localStorage.getItem('happyGacha.v1'));if(s){st.coins=Math.max(0,+s.coins||0);st.pulls=+s.pulls||0;
   if(Array.isArray(s.found))st.found=s.found.filter(id=>MSGS.some(m=>m.id===id));if(s.days&&typeof s.days==='object')for(const d in s.days)if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&Array.isArray(s.days[d]))st.days[d]=s.days[d].map(x=>String(x).slice(0,120));
-  if(Array.isArray(s.draft)&&s.draft.length===5)st.draft=s.draft.map(String);if(MSGS.some(m=>m.id===s.cur))st.cur=s.cur;
+  if(Array.isArray(s.draft)&&s.draft.length===5)st.draft=s.draft.map(String);if(MSGS.some(m=>m.id===s.cur))st.cur=s.cur;if(typeof s.banked==='string')st.banked=s.banked;
   if(s.pend){st.coins++;st.pulls=Math.max(0,st.pulls-1)}}}catch(e){}  // page closed mid-roll: give the coin back
+const doneToday=()=>st.banked===today();  // one round of 5 good things (5 coins) per day
 const save=()=>{try{localStorage.setItem('happyGacha.v1',JSON.stringify(st))}catch(e){}};
 
 /* ---------- toys ---------- */
@@ -300,12 +301,12 @@ const out=$('#out'),main=$('#main'),hint=$('#hint'),gt=$('#gt'),bank=$('#bank');
 $('#odds').innerHTML=Object.entries(R).map(([k,r])=>`<div style="background:${r.col}"><b>${r.w}%</b>${TYPES[k]}</div>`).join('');
 const pick=()=>{let t=Math.random()*100,r='c';for(const k of ['l','e','r','c']){if(t<R[k].w){r=k;break}t-=R[k].w}return one(MSGS.filter(d=>d.r===r))};
 const bumpCoin=()=>{const c=$('#coinIcon');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')};
-const renderPurse=()=>{$('#coinN').textContent=st.coins;$('#purseTip').textContent=st.coins?`coin${st.coins>1?'s':''} ready. Pop one in the machine!`:'coins. Write 5 good things to earn 5.'};
+const renderPurse=()=>{$('#coinN').textContent=st.coins;$('#purseTip').textContent=st.coins?`coin${st.coins>1?'s':''} ready. Pop one in the machine!`:doneToday()?'coins. New coins tomorrow ☀':'coins. Write 5 good things to earn 5.'};
 const setMode=m=>{mode=m;const busy=m==='rolling'||m==='opening';main.disabled=busy||((m==='idle'||m==='open')&&!st.coins);main.classList.toggle('busy',busy);
   main.textContent={idle:st.coins?'Insert a coin':'No coins yet',rolling:'Here it comes…',egg:'Open the capsule',opening:'Opening…',open:st.coins?'Insert another coin':'Out of coins'}[m];
-  hint.innerHTML={idle:st.coins?'Click the machine or press <kbd>Space</kbd> to insert a coin':'Write 5 good things to earn coins ☀',rolling:'Clink! Here it comes…',egg:'Click the capsule or press <kbd>Enter</kbd>',opening:'',open:st.coins?'Press <kbd>Space</kbd> for another one':'Write 5 more good things for more coins'}[m];
+  hint.innerHTML={idle:st.coins?'Click the machine or press <kbd>Space</kbd> to insert a coin':(doneToday()?'All out for today. New coins tomorrow ☀':'Write 5 good things to earn coins ☀'),rolling:'Clink! Here it comes…',egg:'Click the capsule or press <kbd>Enter</kbd>',opening:'',open:st.coins?'Press <kbd>Space</kbd> for another one':doneToday()?'That was today\'s last coin. See you tomorrow ☀':'Write 5 good things for more coins'}[m];
   hint.style.opacity=m==='opening'?0:1;renderPurse()};
-const nudge=()=>{hint.classList.remove('nudge');void hint.offsetWidth;hint.classList.add('nudge');const f=gt.querySelector('input:placeholder-shown')||gt.querySelector('input');f.scrollIntoView({behavior:'smooth',block:'center'});f.focus({preventScroll:true})};
+const nudge=()=>{hint.classList.remove('nudge');void hint.offsetWidth;hint.classList.add('nudge');if(doneToday())return;const f=gt.querySelector('input:placeholder-shown')||gt.querySelector('input');f.scrollIntoView({behavior:'smooth',block:'center'});f.focus({preventScroll:true})};
 const empty=()=>{out.innerHTML=st.coins?`<div class="box empty"><svg><use href="#coin"/></svg><h2>Coins ready!</h2><p>Insert a coin and see what the machine has for you.</p></div>`:''};
 const card=(d,isNew,toy)=>{const r=R[d.r];out.innerHTML=`<article class="card"><div class="ch" style="background-color:${r.col}"><svg class="deco"><use href="#${['','clover','smiley','sun','rainbow'][r.s]}"/></svg><span class="rar">${'★'.repeat(r.s)} ${TYPES[d.r]}${isNew?' · New!':''}</span><h3>${esc(d.t)}</h3></div>
   <div class="cb"><p class="msg">${esc(d.m)}</p><p class="tip">${TIP[d.r]}</p>${toy?`<p class="toyl">Toy inside: <b>${esc(toy.name)}</b> from the ${toy.gold?'✦ golden ':''}${LINE[toy.line].n.toLowerCase()}.${toy.isNew?' New on your shelf!':' Tap it on the stage!'}</p>`:''}<button class="ghost" id="copy">Copy</button></div></article>`;
@@ -326,7 +327,10 @@ addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if((
 /* journal: 5 good things -> 5 coins */
 gt.innerHTML=PH.map((p,i)=>`<li><input maxlength="120" aria-label="Good thing ${i+1}" placeholder="${p}…" value="${esc(st.draft[i])}"></li>`).join('');
 const ins=[...gt.querySelectorAll('input')];
-const syncJ=()=>{const n=ins.filter(x=>x.value.trim()).length;ins.forEach(x=>x.parentElement.classList.toggle('ok',!!x.value.trim()));$('#jCount').textContent=`${n}/5`;
+const syncJ=()=>{const done=doneToday();ins.forEach(x=>x.disabled=done);$('#jDone').hidden=!done;
+  if(done){ins.forEach(x=>x.parentElement.classList.remove('ok'));$('#jCount').textContent='5/5 ✓';bank.disabled=true;bank.textContent='See you tomorrow ☀';
+    $('#jDone').textContent='☀ You\'ve collected today\'s 5 coins. Come back tomorrow to write 5 more.';return}
+  const n=ins.filter(x=>x.value.trim()).length;ins.forEach(x=>x.parentElement.classList.toggle('ok',!!x.value.trim()));$('#jCount').textContent=`${n}/5`;
   bank.disabled=n<5;bank.textContent=n<5?`Write ${5-n} more to get coins`:'Get 5 coins!'};
 gt.oninput=e=>{const was=e.target.parentElement.classList.contains('ok');st.draft=ins.map(x=>x.value);save();syncJ();if(!was&&e.target.value.trim())snd.tick()};
 gt.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const i=ins.indexOf(e.target);if(i<4)ins[i+1].focus();else if(!bank.disabled)bank.click()}};
@@ -335,9 +339,9 @@ const flyCoins=(n,done)=>{const a=bank.getBoundingClientRect(),b=$('#coinIcon').
     const x0=a.left+a.width/2-17+(i-2)*30,y0=a.top,x1=b.left+b.width/2-17,y1=b.top+b.height/2-17,mx=(x0+x1)/2,my=Math.min(y0,y1)-120;
     const an=c.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`},{transform:`translate(${mx}px,${my}px) scale(1.2) rotate(180deg)`,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.8) rotate(360deg)`}],{duration:RM?1:750,delay:RM?0:i*110,easing:'ease-in-out',fill:'both'});
     an.onfinish=()=>{c.remove();st.coins++;renderPurse();bumpCoin();if(--left===0)done()}}};
-bank.onclick=()=>{const items=ins.map(x=>x.value.trim()).filter(Boolean);if(items.length<5)return;const d=today();st.days[d]=(st.days[d]||[]).concat(items);
+bank.onclick=()=>{if(doneToday())return;const items=ins.map(x=>x.value.trim()).filter(Boolean);if(items.length<5)return;const d=today();st.days[d]=(st.days[d]||[]).concat(items);st.banked=d;
   st.draft=['','','','',''];ins.forEach(x=>x.value='');syncJ();bank.disabled=true;renderJar(d);renderStats();snd.earn(5);
-  $('#jDone').hidden=false;$('#jDone').textContent=`☀ Lovely! ${items.length} good things are in the jar. Write 5 more anytime for more coins.`;
+  $('#jDone').textContent='☀ Lovely! 5 good things are in the jar. Come back tomorrow for 5 more.';
   flyCoins(5,()=>{save();if(mode==='idle'||mode==='open')setMode(mode);if(mode==='idle')empty()});
   if(innerWidth>=900)$('#main').scrollIntoView({behavior:'smooth',block:'nearest'})};
 
@@ -371,6 +375,8 @@ mus.onclick=()=>{snd.toggleMusic();syncS()};sfxB.onclick=()=>{snd.toggleFx();snd
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>snd.wake(),{once:true}));
 
 syncJ();renderJar();renderShelf();renderStats();
+// a new day unlocks the journal again, even if the tab stayed open overnight
+addEventListener('visibilitychange',()=>{if(document.hidden)return;syncJ();renderJar();if(mode==='idle'||mode==='open')setMode(mode)});
 const cur=MSGS.find(m=>m.id===st.cur);
 if(cur){card(cur,false);setMode('open')}else{setMode('idle');empty()}
 }
