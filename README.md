@@ -2,14 +2,46 @@
 
 A sunny 3D capsule machine for noticing the good stuff.
 
-1. Write 5 good things that happened today, then press "Get 5 coins".
-2. Insert a coin (click the machine, the button, or press Space). The coin drops in the slot, the crank turns, and a capsule rolls out.
-3. Open the capsule (click it or press Enter) to get a random happy message and a toy.
+![Opening a capsule: a happy message and a new toy hop out](docs/capsule.jpg)
+
+## How it works
+
+1. **Write 5 good things** that happened today, then press "Get 5 coins".
+2. **Insert a coin**: click the machine, the button, or press Space. The coin drops in the slot, the crank turns and a capsule rolls out.
+3. **Open the capsule**: click it or press Enter to get a random happy message and a toy.
+
+![Today's good things: five boxes, five coins](docs/journal.jpg)
 
 - Messages come in four rarities: Little cheer 55%, Happy idea 30%, Sunbeam 12%, Golden day 3%.
 - 18 toys in a cute line and a unique line. Rarer capsules hide more unique toys, and any toy can come out golden.
-- The good things jar keeps every day's list, and the toy shelf keeps every toy. Tap a shelf toy to bring it to the stage.
+- The **good things jar** keeps every day's list. The **toy shelf** keeps every toy you find; tap one to bring it back to the stage.
 - If the page closes mid-roll, the coin is refunded.
-- Everything is saved in your browser. Music and sound are made in code.
+- Music and sound effects are made in code.
 
-Run it: `python3 -m http.server 5173` in this folder, then open http://127.0.0.1:5173/. Built with [three.js](https://threejs.org/) r128.
+<p><img src="docs/jar.jpg" alt="The good things jar with today's list" width="49%"> <img src="docs/shelf.jpg" alt="The toy shelf with found toys and silhouettes of missing ones" width="49%"></p>
+
+## Privacy
+
+Everything stays in your browser (`localStorage`). There is no server, account, analytics or tracking, and your good things are never sent anywhere. Clearing site data resets the game.
+
+The only outside requests are three.js from cdnjs (pinned with a Subresource Integrity hash) and Google Fonts.
+
+## Run locally
+
+```sh
+python3 -m http.server 5173
+```
+
+Then open http://127.0.0.1:5173/.
+
+## Deploy (Cloudflare Pages)
+
+No build step. Connect the repo, leave the build command empty and set the output directory to `/`.
+`_headers` adds a strict Content Security Policy (no inline scripts, no framing) and other security headers.
+
+## Files
+
+- `index.html`: markup and styles
+- `app.js`: game logic, 3D scene (three.js r128), sounds
+- `_headers`: security headers for Cloudflare Pages
+- `docs/`: screenshots
