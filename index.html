@@ -147,6 +147,11 @@ main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;a
 .toy.no .tn{background:rgba(255,255,255,.6);border-style:dashed;color:var(--soft)}
 .toy.pop img{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:translateY(-30px) scale(.4)}}
+.sline.l .set{background-color:#fff6d8;border-color:var(--ink)}
+.sline.l h3 i{box-shadow:0 0 8px #ffd84a}
+.toyl.leg{background:linear-gradient(100deg,#ffd6e2,#fff3b0,#d4f5e0,#d6e8ff,#e8dcff)}
+.legend{display:block;font-weight:900;letter-spacing:.08em;margin-bottom:2px;color:#a0620a}
+
 .sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
 .set{border:3px solid var(--ink);border-radius:20px;box-shadow:0 5px 0 var(--ink);overflow:hidden;
   background:linear-gradient(transparent calc(100% - 17px),var(--ink) calc(100% - 17px) calc(100% - 14px),#7fd6c5 calc(100% - 14px) calc(100% - 11px),#4fbfaa calc(100% - 11px)),radial-gradient(rgba(255,255,255,.7) 2px,transparent 2.5px) 0 0/16px 16px,#fff4c4}
@@ -378,7 +383,7 @@ footer span{background:var(--cream);border:2.5px solid var(--ink);border-radius:
 </section>
 
 <section class="sec" aria-labelledby="shelfH">
-  <div class="sech"><h2 id="shelfH">Toy shelf</h2><p id="shelfNote">0/18 toys</p></div>
+  <div class="sech"><h2 id="shelfH">Toy shelf</h2><p id="shelfNote">0/24 toys</p></div>
   <p class="sinfo" id="toyInfo" aria-live="polite">Every capsule has a toy inside. Each toy comes in several colours plus a very rare golden one. Repeats level a toy up: ★3 earns a party hat, ★5 a crown. Every colour has its own slot: tap one you've found to bring it to the stage.</p>
   <div id="shelf"></div>
 </section>

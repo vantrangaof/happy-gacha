@@ -15,11 +15,15 @@ A sunny 3D capsule machine for noticing the good stuff.
 ![Today's good things: five boxes, five coins](docs/journal.jpg)
 
 - Messages come in four rarities: Little cheer 55%, Happy idea 30%, Sunbeam 12%, Golden day 3%.
-- 18 toys in a cute line and a unique line, each in 4 to 6 colours plus a very rare golden one: 96 to collect. Repeats level a toy up from ★1 to ★5 (★3 earns a party hat, ★5 a crown).
+- 24 toys in three lines, each in several colours plus a very rare golden one: 114 to collect.
+  - **Cute line**: bunny, bear, cat, chick, frog, ghost, penguin, piglet, panda.
+  - **Unique line**: robot, alien, dino, octopus, mushroom, cactus, UFO, snail, toast.
+  - **Legendary line** ✦: Sun Phoenix, Rainbow Whale, Star Dragon, Moon Bunny, Wish Puff, Lucky Cat. They float with a rainbow halo and orbiting stars. Each capsule has a 1 to 8% chance (rarer capsules give better odds), and one is guaranteed at least every 50 capsules.
+- Repeats level a toy up from ★1 to ★5 (★3 earns a party hat, ★5 a crown).
 - **Streaks and moods**: the happy calendar marks every day you write your good things, and you can pick a mood face for each day. Every 7-day streak earns 2 bonus coins, and one missed day a week is forgiven.
 - **Photos**: add up to 3 photos a day. They are resized on your device and saved only in your browser.
 - **Memory gacha**: a free capsule that brings back a past photo or good thing. Photos come up more often, and anniversaries (a week, a month, a year ago today) come first.
-- The **good things jar** keeps every day's list. The **toy shelf** has a slot for every toy in every colour (96 in all) and shows each toy's level; tap one you've found to bring it to the stage.
+- The **good things jar** keeps every day's list. The **toy shelf** has a slot for every toy in every colour (114 in all) and shows each toy's level; tap one you've found to bring it to the stage.
 - If the page closes mid-roll, the coin is refunded.
 - **Install it** like an app ("Install app" button, or Add to Home Screen) and it works offline.
 - **Keep it safe**: save a backup file and restore it on another browser or device.
