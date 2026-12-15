@@ -1,7 +1,7 @@
-// Happy Gacha service worker: makes the app installable and playable offline.
+// Happy Egg service worker: makes the app installable and playable offline.
 // Own files: network first (so new versions arrive), cache as the offline fallback.
 // three.js and fonts: cache first (their URLs are versioned and never change).
-const CACHE = 'happy-gacha-v1';
+const CACHE = 'happy-egg-v1';
 const CORE = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 const THREE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 const CDN_HOSTS = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];

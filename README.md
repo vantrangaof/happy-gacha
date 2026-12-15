@@ -1,4 +1,4 @@
-# Happy Gacha ハッピーガチャ
+# Happy Egg ハッピーエッグ
 
 A sunny 3D capsule machine for noticing the good stuff.
 
@@ -22,7 +22,7 @@ A sunny 3D capsule machine for noticing the good stuff.
 - Repeats level a toy up from ★1 to ★5 (★3 earns a party hat, ★5 a crown).
 - **Streaks and moods**: the happy calendar marks every day you write your good things, and you can pick a mood face for each day. Every 7-day streak earns 2 bonus coins, and one missed day a week is forgiven.
 - **Photos**: add up to 3 photos a day. They are resized on your device and saved only in your browser.
-- **Memory gacha**: a free capsule that brings back a past photo or good thing. Photos come up more often, and anniversaries (a week, a month, a year ago today) come first.
+- **Memory egg**: a free capsule that brings back a past photo or good thing. Photos come up more often, and anniversaries (a week, a month, a year ago today) come first.
 - The **good things jar** keeps every day's list. The **toy shelf** has a slot for every toy in every colour (114 in all) and shows each toy's level; tap one you've found to bring it to the stage.
 - If the page closes mid-roll, the coin is refunded.
 - **Install it** like an app ("Install app" button, or Add to Home Screen) and it works offline.
