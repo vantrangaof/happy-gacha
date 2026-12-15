@@ -404,7 +404,7 @@ const nudge=()=>{hint.classList.remove('nudge');void hint.offsetWidth;hint.class
 const empty=()=>{out.innerHTML=st.coins?`<div class="box empty"><svg><use href="#coin"/></svg><h2>Coins ready!</h2><p>Insert a coin and see what the machine has for you.</p></div>`:''};
 const card=(d,isNew,toy)=>{const r=R[d.r];out.innerHTML=`<article class="card"><div class="ch" style="background-color:${r.col}"><svg class="deco"><use href="#${['','clover','smiley','sun','rainbow'][r.s]}"/></svg><span class="rar">${'★'.repeat(r.s)} ${TYPES[d.r]}${isNew?' · New!':''}</span><h3>${esc(d.t)}</h3></div>
   <div class="cb"><p class="msg">${esc(d.m)}</p><p class="tip">${TIP[d.r]}</p>${toy?`<p class="toyl${toy.line==='l'?' leg':''}">${toy.line==='l'?'<span class="legend">✦ Legendary toy! ✦</span>':''}Toy inside: <b>${esc(toy.name)}</b> from the ${toy.gold?'✦ golden ':''}${LINE[toy.line].n.toLowerCase()}.${toyNote(toy.res)}</p>`:''}<button class="ghost" id="copy">Copy</button></div></article>`;
-  $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(`Happy Gacha · ${TYPES[d.r]}: ${d.t}\n${d.m}`);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy',1600)}};
+  $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(`Happy Egg · ${TYPES[d.r]}: ${d.t}\n${d.m}`);e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy',1600)}};
 const toyNote=r=>!r?'':r.isNew?' New on your shelf!':(r.newCol?' A new colour for your collection!':'')+(r.lvlUp?` Level up to ${'★'.repeat(r.lvl)}${r.lvl===3?', it earned a party hat!':r.lvl===5?', it earned a crown!':'!'}`:r.need?` ${r.need} more to ${'★'.repeat(r.lvl+1)}.`:' Max level!');
 const renderStats=()=>{$('#sStreak').textContent=streak().n;$('#sGood').textContent=Object.values(st.days).reduce((a,d)=>a+d.length,0);$('#sPulls').textContent=st.pulls};
 function act(){
@@ -542,7 +542,7 @@ document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if
   $('#lbImg').src=pURL(p);$('#lbCap').textContent=`${fmt(p.date)}${st.days[p.date]?' · '+st.days[p.date].slice(0,3).join(' · '):''}`;lb.showModal()});
 $('#lbClose').onclick=()=>lb.close();lb.onclick=e=>{if(e.target===lb)lb.close()};
 
-/* memory gacha: a free capsule with one past good thing or photo. Photos come up more often, anniversaries first */
+/* memory egg: a free capsule with one past good thing or photo. Photos come up more often, anniversaries first */
 const memo=$('#memo'),memoOut=$('#memoOut');let drawn=0,lastMem=null;
 const memPool=()=>{const t=today(),pool=[];for(const d in st.days)if(d<t)for(const x of st.days[d])pool.push({d,text:x,w:1});for(const p of photos)if(p.date<t)pool.push({d:p.date,photo:p,w:3});return pool};
 const ago=d=>{const g=gap(d,today());return g===1?'Yesterday':g<14?`${g} days ago`:g<60?`${Math.round(g/7)} weeks ago`:g<730?`${Math.round(g/30)} months ago`:`${Math.round(g/365)} years ago`};
@@ -568,18 +568,18 @@ const toData=b=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>re
 const fromData=u=>{const i=u.indexOf(','),bin=atob(u.slice(i+1)),a=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)a[k]=bin.charCodeAt(k);return new Blob([a],{type:u.slice(5,u.indexOf(';'))})};
 $('#bkSave').onclick=async()=>{const btn=$('#bkSave');btn.disabled=true;
   try{st.backup=today();save();const ph=await Promise.all(photos.map(async p=>({id:p.id,date:p.date,t:p.t,data:await toData(p.blob)})));
-    const data={app:'happy-gacha',v:2,saved:new Date().toISOString(),state:st,shelf,photos:ph};
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=`happy-gacha-backup-${today()}.json`;
+    const data={app:'happy-egg',v:2,saved:new Date().toISOString(),state:st,shelf,photos:ph};
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download=`happy-egg-backup-${today()}.json`;
     document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}finally{btn.disabled=false}renderBackup()};
 const bkFile=$('#bkFile'),bkAsk=$('#bkAsk');let restoreData=null;
 $('#bkLoad').onclick=()=>bkFile.click();
 bkFile.onchange=async()=>{const f=bkFile.files[0];bkFile.value='';if(!f)return;restoreData=null;
-  try{if(f.size>300e6)throw 0;const j=JSON.parse(await f.text());if(!j||j.app!=='happy-gacha'||!j.state)throw 0;
+  try{if(f.size>300e6)throw 0;const j=JSON.parse(await f.text());if(!j||!['happy-gacha','happy-egg'].includes(j.app)||!j.state)throw 0;
     const s=cleanState(j.state),sh=cleanShelf(j.shelf),days=Object.keys(s.days),total=days.reduce((a,d)=>a+s.days[d].length,0);
     const ph=(Array.isArray(j.photos)?j.photos:[]).filter(p=>p&&PID.test(p.id)&&DATE.test(p.date)&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p.data)).map(p=>({id:p.id,date:p.date,t:+p.t||0,data:p.data}));
     restoreData={s,sh,ph};
     bkAsk.innerHTML=`<p>This backup from <b>${esc(String(j.saved||'').slice(0,10)||'an unknown date')}</b> has <b>${total}</b> good things over ${days.length} day${days.length===1?'':'s'}, <b>${ph.length}</b> photo${ph.length===1?'':'s'}, <b>${Object.keys(sh).length}</b> toys and ${s.coins} coin${s.coins===1?'':'s'}. Replace what's in this browser with it?</p><div class="acts"><button class="btn sm" id="bkYes">Replace</button><button class="ghost" id="bkNo">Cancel</button></div>`}
-  catch(e){bkAsk.innerHTML='<p>That file isn\'t a Happy Gacha backup.</p>'}
+  catch(e){bkAsk.innerHTML='<p>That file isn\'t a Happy Egg backup.</p>'}
   bkAsk.hidden=false};
 bkAsk.onclick=async e=>{if(e.target.id==='bkNo'){bkAsk.hidden=true;restoreData=null}
   if(e.target.id==='bkYes'&&restoreData){e.target.disabled=true;e.target.textContent='Restoring…';

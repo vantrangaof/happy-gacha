@@ -1,6 +1,6 @@
 {
-  "name": "Happy Gacha",
-  "short_name": "Happy Gacha",
+  "name": "Happy Egg",
+  "short_name": "Happy Egg",
   "description": "Write 5 good things a day, earn coins, open capsules for happy messages and toys.",
   "start_url": "./",
   "scope": "./",
